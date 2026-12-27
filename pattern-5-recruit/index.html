@@ -660,6 +660,121 @@ details .a{font-size:15.5px}
 }
 footer{border-top:4px solid var(--hot);background:#000}
 @media(prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+
+/* ============================================================
+   店の夜の空気へ — ポスターの迫力 × 黒地の暗さと琥珀色の間接光
+   黒・白・ホットピンク・琥珀色のみ。実バナーの世界を深める。
+   ============================================================ */
+:root{
+  --amber:#ffb347; --amber-d:#d98a2b; --amber-deep:#7a4410;
+  --muted:#eadfd4; --faint:#c4b3a4;
+}
+body{background:#000;
+  background-image:
+    radial-gradient(900px 420px at 85% -60px,rgba(255,179,71,.14),transparent 62%),
+    radial-gradient(760px 380px at 6% 240px,rgba(217,138,43,.10),transparent 60%),
+    radial-gradient(rgba(255,46,136,.13) 1.4px,transparent 1.5px);
+  background-size:auto,auto,24px 24px}
+::selection{background:var(--amber);color:#000}
+
+/* warm-white floral corners, amber sparkle light */
+.corner{color:#ffe7c2}
+.rule{color:var(--amber)}
+.rule::before{background:linear-gradient(90deg,var(--amber-d),var(--amber))}
+.rule::after{background:linear-gradient(90deg,var(--amber),transparent)}
+.quote{border-left-color:var(--amber)}
+.timeline li::before{background:linear-gradient(180deg,var(--amber),var(--amber-deep))}
+.timeline .time{color:var(--amber)}
+.timeline .dot{background:var(--amber-d);border-color:#fff}
+.slider-row label output{color:var(--amber)}
+.champ-lab{color:var(--amber)}
+.menu-list .m-price{color:var(--amber)}
+.menu-card .m-sub{color:var(--amber)}
+.shop-grid figcaption{color:var(--amber)}
+.voice .q{color:var(--amber)}
+.shift-card .when{color:var(--amber)}
+.brand .lockup{color:var(--amber)}
+.final-box .lockup{color:var(--amber)}
+.pay-note b{color:var(--amber)}
+
+/* poster frame lit by indirect light: hard pink print shadow + amber halo */
+.frame{box-shadow:10px 10px 0 var(--hot-bright),0 0 64px rgba(255,179,71,.13),inset 0 1px 0 rgba(255,231,194,.35)}
+.frame::before{border-color:rgba(255,231,194,.8)}
+.banner-repro{background:
+  radial-gradient(640px 300px at 88% -40px,rgba(255,179,71,.30),transparent 58%),
+  radial-gradient(520px 340px at -6% 108%,rgba(217,138,43,.20),transparent 58%),
+  radial-gradient(rgba(255,46,136,.16) 1.4px,transparent 1.5px) 0 0/22px 22px,
+  linear-gradient(165deg,#171006 0%,#050505 42%,#0d0703 100%)}
+.hero{background:
+  radial-gradient(1050px 520px at 82% -120px,rgba(255,179,71,.26),transparent 60%),
+  radial-gradient(820px 460px at 4% 112%,rgba(217,138,43,.18),transparent 60%),
+  repeating-linear-gradient(-45deg,rgba(255,46,136,.06) 0 26px,transparent 26px 52px),
+  radial-gradient(rgba(255,231,194,.10) 1.4px,transparent 1.5px) 0 0/24px 24px,
+  linear-gradient(180deg,#120a04,#000 46%,#0a0502)}
+.hero::before{-webkit-text-stroke:2px rgba(255,179,71,.38)}
+section.alt{background:
+  radial-gradient(900px 420px at 78% -80px,rgba(255,179,71,.16),transparent 60%),
+  radial-gradient(700px 380px at 8% 112%,rgba(217,138,43,.12),transparent 60%),
+  repeating-linear-gradient(-45deg,rgba(255,46,136,.05) 0 26px,transparent 26px 52px),
+  linear-gradient(180deg,#0d0703,#000 30%,#000 72%,#0d0703)}
+.final{background:
+  radial-gradient(980px 500px at 50% -120px,rgba(255,179,71,.24),transparent 62%),
+  repeating-linear-gradient(-45deg,rgba(255,46,136,.06) 0 26px,transparent 26px 52px),
+  linear-gradient(180deg,#000,#120a04 58%,#000)}
+.final::before{-webkit-text-stroke:2px rgba(255,179,71,.32)}
+.topbar{box-shadow:0 10px 34px rgba(255,179,71,.14)}
+footer{border-top-color:var(--amber-d)}
+
+/* headings at full poster size, aligned on the poster grid */
+h1{font-size:clamp(42px,7.6vw,90px);margin:18px 0 18px}
+.banner-kicker{border-top-color:var(--amber);border-bottom-color:var(--amber);color:#ffe7c2}
+.banner-sub{font-size:clamp(19px,3vw,29px)}
+.pay-figure{font-size:clamp(58px,10vw,132px)}
+.back-box .b-val{font-size:clamp(58px,7.6vw,88px)}
+h2{font-size:clamp(33px,5.9vw,70px);line-height:1.3}
+.sec-head{border-left:6px solid var(--amber);padding-left:26px}
+.free-grid .sec-head{border-left:6px solid var(--amber)}
+.num-card .v{font-size:clamp(60px,8.6vw,108px)}
+.num-card .v.word{font-size:clamp(42px,6vw,72px)}
+.champ h3{font-size:clamp(26px,4vw,40px)}
+.fit h3{font-size:clamp(28px,3.8vw,38px)}
+.day h3.day-title{font-size:clamp(30px,4.4vw,46px)}
+.voice blockquote{font-size:clamp(26px,3.8vw,38px)}
+.step .s-no{font-size:88px}
+.spec-title{font-size:clamp(30px,4.4vw,46px)}
+.final h2{font-size:clamp(36px,6.4vw,70px)}
+.r-total .t-amt{font-size:clamp(44px,6.4vw,62px)}
+
+/* round pink badges, everywhere the banner has them */
+.transport-badge{border-radius:999px;box-shadow:5px 5px 0 #fff,0 0 30px rgba(255,179,71,.45)}
+.pill{border-radius:999px;box-shadow:6px 6px 0 #fff,0 0 26px rgba(255,46,136,.35)}
+.sec-kicker{border-radius:999px;padding:6px 18px 6px calc(18px + .2em)}
+.shift-card .who{border-radius:999px;padding:4px 16px}
+.access h3{border-radius:999px;padding:5px 18px}
+.free-list li{border-radius:999px}
+.cast-names li:nth-child(3n){box-shadow:3px 3px 0 #fff}
+.ask{border-color:var(--amber-d)}
+
+/* interior photos under the shop's own warm light */
+.free-photo,.day-photo,.shop-grid img{box-shadow:14px 14px 0 var(--amber-d),0 0 54px rgba(255,179,71,.20)}
+.day-photo2{box-shadow:10px 10px 0 var(--hot-bright),0 0 40px rgba(255,179,71,.18)}
+.real-fig img,.logo-row img{box-shadow:10px 10px 0 var(--hot-bright),0 0 48px rgba(255,179,71,.20)}
+.receipt{box-shadow:12px 12px 0 var(--hot-bright),0 0 54px rgba(255,179,71,.22)}
+.btn-ghost{box-shadow:7px 7px 0 var(--amber-d)}
+.btn-ghost:hover{box-shadow:9px 9px 0 var(--amber-d)}
+.bar i{background:repeating-linear-gradient(45deg,var(--amber) 0 10px,var(--amber-d) 10px 20px)}
+.champ-bar .you{background:var(--hot)}
+table.spec th{background:var(--hot)}
+summary::after{box-shadow:0 0 18px rgba(255,179,71,.35)}
+
+@media(max-width:960px){.banner-repro{padding:48px 20px 44px}}
+@media(max-width:520px){
+  .sec-head{padding-left:18px;border-left-width:5px}
+  .pay-row{gap:14px}
+  .frame{box-shadow:7px 7px 0 var(--hot-bright),0 0 44px rgba(255,179,71,.13)}
+  .free-photo,.day-photo,.shop-grid img{box-shadow:9px 9px 0 var(--amber-d),0 0 38px rgba(255,179,71,.18)}
+  .real-fig img,.logo-row img{box-shadow:7px 7px 0 var(--hot-bright),0 0 36px rgba(255,179,71,.18)}
+}
 </style>
 </head>
 <body>
