@@ -553,6 +553,240 @@ footer a{color:#f2eadf;border-bottom:1px solid rgba(217,160,91,.45)}
   .eyebrow::after{flex-basis:44px}
 }
 </style>
+<style>
+/* ===== 店の空気へ、さらに =====
+   実内装そのものを土台にする：グレーの布ソファ、黒いガラステーブル、
+   木のパネル壁、暗い柄の壁紙、暗いカーペット、暖かい間接照明。
+   色は黒・チャコール・木の茶・琥珀色だけ。実ロゴと実求人バナーの中の
+   ピンクは実物そのまま。文言・料金・改行ルールは不変。 */
+:root{
+  --bg:#0b0908; --panel:#14110e; --panel2:#1a1510;
+  --ink:#ece1cf; --ink2:#d3c4ab; --muted:#9c8b72;
+  --amber:#c9974f; --amber-pale:#e0bc82; --amber-deep:#9a6c2e;
+  --wood:#5a3d24; --wood-dark:#241811; --charcoal:#211e1b; --sofa:#2a2724;
+  --line:rgba(201,151,79,.34); --line-soft:rgba(201,151,79,.17);
+}
+::selection{background:rgba(201,151,79,.4);color:#fff8ec}
+a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+
+/* 暗いカーペットの地。細かい織り目だけを、ごく薄く */
+body{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(rgba(236,225,207,.028) 1px,transparent 1.4px),
+    radial-gradient(rgba(0,0,0,.5) 1px,transparent 1.4px),
+    linear-gradient(180deg,#0d0a08 0%,#0b0908 40%,#090706 100%);
+  background-size:7px 7px,7px 7px,100% 100%;
+  background-position:0 0,3px 4px,0 0;
+  color:var(--ink);
+}
+/* 各セクションの天井から落ちる、間接照明の光だまり */
+section{position:relative}
+section::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(58% 340px at 50% 0%,rgba(201,151,79,.085),rgba(201,151,79,0) 70%);
+}
+section>.wrap{position:relative;z-index:1}
+/* 暗い柄の壁紙の部屋（口コミ・料金・SNS・アクセス） */
+.reviews-sec,.price-sec,.sns-sec,.access-sec{
+  background-color:#100d0a;
+  background-image:
+    repeating-linear-gradient(45deg,rgba(201,151,79,.035) 0 1px,transparent 1px 34px),
+    repeating-linear-gradient(-45deg,rgba(201,151,79,.035) 0 1px,transparent 1px 34px),
+    linear-gradient(180deg,#12100c,#0e0b09);
+  border-top:1px solid rgba(201,151,79,.20);
+  border-bottom:1px solid rgba(201,151,79,.20);
+}
+/* 木のパネル壁（縦の目地と、木の深い茶） */
+.pull,.sim,.name-wall,.score-box,.coupon,.panel,.recruit-fig,footer{
+  background-image:
+    linear-gradient(90deg,rgba(0,0,0,.42) 0 1px,rgba(224,188,130,.05) 1px 2px,transparent 2px 92px),
+    linear-gradient(180deg,#1b140e 0%,#130f0b 100%);
+  background-size:92px 100%,100% 100%;
+}
+h2{letter-spacing:.12em;line-height:1.8}
+.eyebrow{color:var(--amber);letter-spacing:.46em}
+.eyebrow::before{content:"";flex:none;width:7px;height:7px;background:var(--amber);transform:rotate(45deg)}
+.eyebrow::after{background:linear-gradient(90deg,rgba(201,151,79,.6),rgba(201,151,79,0))}
+.grad-text,h1 .hl{color:var(--amber-pale)}
+.lead,.sofa-text>p,.cast-head>p,.route p,.reel p,.review-list blockquote{color:#c9b998}
+.lead strong,.sofa-text>p strong,.hero-sub strong,.reel p strong,.coupon li strong{color:#f6edda}
+
+/* hero — 実内装写真を画面いっぱいの主役に、文字は光の下に静かに */
+.hero-bg img{filter:brightness(.84) saturate(1.04) contrast(1.03);object-position:center 56%}
+.hero-bg::after{
+  background:
+    linear-gradient(90deg,rgba(9,7,6,.95) 0%,rgba(9,7,6,.80) 44%,rgba(9,7,6,.26) 76%,rgba(9,7,6,.46) 100%),
+    radial-gradient(46% 300px at 78% 8%,rgba(224,188,130,.16),rgba(224,188,130,0) 70%),
+    linear-gradient(0deg,#0b0908 0%,transparent 36%),
+    linear-gradient(180deg,rgba(9,7,6,.74),transparent 26%);
+}
+@media(min-width:901px){
+  .hero{min-height:100svh;display:flex;flex-direction:column}
+  .hero>.wrap{flex:1;display:flex;flex-direction:column;width:100%}
+  .hero-grid{flex:1;align-content:end;padding:88px 0 76px}
+}
+.topbar{border-bottom:1px solid rgba(201,151,79,.22)}
+.brand img{border-color:rgba(201,151,79,.6)}
+.graffiti text{fill:#f3e9d5;stroke:#9a6c2e}
+.lockup b{color:var(--amber)}
+.topbar .hours{color:#c9b998}
+.topbar .hours b{color:#f6edda}
+.tel-pill,.btn-pink,.bottom-bar .bb-tel{
+  background:var(--amber);color:#211305;
+  box-shadow:inset 0 1px 0 rgba(255,248,236,.45),inset 0 -1px 0 rgba(0,0,0,.28);
+}
+.tel-pill:hover,.btn-pink:hover{filter:brightness(1.06)}
+.btn-ghost{border-color:rgba(236,225,207,.42);background:rgba(9,7,6,.42);color:#ece1cf}
+.btn-ghost:hover{border-color:var(--amber);color:var(--amber-pale)}
+.hero-kicker{color:var(--amber-pale)}
+h1{letter-spacing:.07em}
+.hero-sub{color:#e2d4ba}
+.hero-rate{color:#c9b998;border-top:1px solid rgba(201,151,79,.28);padding-top:22px}
+.hero-rate .score{color:var(--amber-pale)}
+.hero-rate .stars{color:var(--amber)}
+.logo-card{background:rgba(18,14,10,.88);border-color:rgba(201,151,79,.42)}
+.logo-card figcaption{color:#b3a284}
+.logo-card figcaption b{color:var(--amber-pale)}
+/* 黒いガラステーブルの天板のような帯 */
+.hero-strip{
+  border-top:1px solid rgba(224,188,130,.4);
+  background:linear-gradient(180deg,rgba(52,46,40,.92) 0%,rgba(16,13,10,.96) 18%,rgba(10,8,7,.97) 100%);
+  box-shadow:inset 0 1px 0 rgba(236,225,207,.16);
+}
+.hero-strip .cell{border-left-color:rgba(201,151,79,.2)}
+.hero-strip .big small{color:var(--amber)}
+.hero-strip p{color:#9c8b72}
+.tape{background:#171009;color:#d9b47c;border-top-color:rgba(201,151,79,.34);border-bottom-color:rgba(201,151,79,.34);font-size:14px;letter-spacing:.22em}
+.tape-track{animation-duration:96s}
+
+/* sofa — 写真は枠なしで画面の端まで */
+.photo-wide{width:100vw;margin-left:calc(50% - 50vw);margin-top:60px}
+.photo-wide img{aspect-ratio:21/9;filter:brightness(.94) saturate(1.05) contrast(1.02);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.photo-wide figcaption{color:#9c8b72;padding:0 max(28px,calc((100vw - 1080px)/2 + 28px))}
+.room-word em{color:var(--amber-pale)}
+.pull{border:1px solid rgba(201,151,79,.24);border-top:4px solid var(--wood)}
+.pull cite{color:#9c8b72}
+.seat-facts li{border-color:rgba(201,151,79,.34);color:#d3c4ab;background:rgba(33,30,27,.55)}
+.seat-facts b{color:var(--amber-pale)}
+.sofa-photos img{filter:brightness(.95) saturate(1.05) contrast(1.02);box-shadow:0 24px 56px rgba(0,0,0,.5);border-bottom:3px solid var(--wood-dark)}
+
+/* reviews — 壁紙の部屋での引用 */
+.score-box{border:1px solid rgba(201,151,79,.3);border-top:4px solid var(--wood)}
+.score-box .num small{color:#9c8b72}
+.score-box p:last-child{color:#c9b998}
+.note-line{color:#9c8b72;border-bottom-color:rgba(201,151,79,.5)}
+.review-list li{border-bottom-color:rgba(201,151,79,.17)}
+.review-list .when{color:#9c8b72}
+.review-list .when span{color:var(--amber)}
+.review-list blockquote{font-family:"Shippori Mincho B1","Noto Serif JP",serif;font-size:16.5px;letter-spacing:.03em}
+.review-list blockquote::before,.review-list blockquote::after{color:var(--amber)}
+.reviews-foot{color:#9c8b72}
+
+/* cast — グレーの布ソファの背に、名前を罫で区切って */
+.cast-head>p strong{color:var(--amber-pale)}
+.name-wall{
+  border:1px solid rgba(201,151,79,.26);
+  background-image:
+    repeating-linear-gradient(0deg,rgba(236,225,207,.022) 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 1px,transparent 1px 4px),
+    linear-gradient(180deg,#262320 0%,#1c1a17 100%);
+  box-shadow:inset 0 1px 0 rgba(236,225,207,.07),0 24px 56px rgba(0,0,0,.42);
+}
+.name-wall .nm{border-left-color:rgba(201,151,79,.32);color:#ece1cf}
+.name-wall .nm:nth-child(3n+1){color:#d3c4ab}
+.name-wall .nm.hot{color:var(--amber-pale)}
+.name-wall .nm small{color:#9c8b72}
+.panel{border-color:rgba(201,151,79,.24)}
+.panel .sub{color:#9c8b72}
+.sample-tag{border-color:var(--amber);color:var(--amber-pale)}
+.today-names span{border-color:rgba(201,151,79,.6);background:rgba(201,151,79,.08)}
+.today-names span small{color:var(--amber-pale)}
+.blog-list li{border-top-color:rgba(201,151,79,.28)}
+.blog-list .who{color:var(--amber)}
+.blog-list .memo{color:#c9b998}
+
+/* price — 点線のリーダーで結ぶ、バーの料金表 */
+.menu-board{border-top-color:rgba(201,151,79,.36)}
+.menu-board .row{border-bottom-color:rgba(201,151,79,.17)}
+.menu-board .what{order:1}
+.menu-board .row::after{content:"";order:2;flex:1 1 20px;border-bottom:1px dotted rgba(201,151,79,.45);transform:translateY(-7px)}
+.menu-board .yen{order:3;color:#ece1cf}
+.menu-board .what small{color:#9c8b72}
+.menu-board .yen small{color:var(--amber)}
+.fine{color:#9c8b72}
+.sim{border:1px solid rgba(201,151,79,.28);border-top:4px solid var(--wood);box-shadow:0 24px 56px rgba(0,0,0,.42)}
+.sim .r-sub{color:#9c8b72}
+.sim .lbl{color:var(--amber)}
+.seg button,.chips button{border-color:rgba(236,225,207,.3);background:rgba(33,30,27,.5);color:#ece1cf}
+.seg button small{color:#9c8b72}
+.seg button[aria-pressed="true"],.chips button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#211305;box-shadow:inset 0 1px 0 rgba(255,248,236,.45)}
+.seg button[aria-pressed="true"] small{color:#5a3c14}
+.stepper button{border-color:var(--amber);color:var(--amber-pale)}
+.stepper button:active{background:var(--amber);color:#211305}
+.stepper .val small{color:#9c8b72}
+.breakdown{border-top-color:rgba(201,151,79,.5)}
+.breakdown div{color:#d3c4ab}
+.total{border-top-color:rgba(201,151,79,.7)}
+.coupon{border:1px solid rgba(201,151,79,.26);border-top:4px solid var(--wood)}
+.coupon .c-tag{color:var(--amber)}
+.coupon .c-price small{color:#9c8b72}
+.coupon ul{color:#d3c4ab}
+.coupon li::before{color:var(--amber)}
+.pill{border-color:var(--amber);color:var(--amber-pale);background:rgba(201,151,79,.06)}
+
+/* remote — 罫と点線だけのメニュー表 */
+.remote-group{border-top-color:rgba(201,151,79,.44)}
+.remote-list li{border-bottom-color:rgba(201,151,79,.16)}
+.remote-list li>div{order:1}
+.remote-list li::after{content:"";order:2;flex:1 1 16px;border-bottom:1px dotted rgba(201,151,79,.4);transform:translateY(-6px)}
+.remote-list .r-yen{order:3;color:#ece1cf}
+.r-note{color:#9c8b72}
+.r-yen.grad-text{color:var(--amber-pale)}
+
+/* sns / recruit / access */
+.sns-list{border-top-color:rgba(201,151,79,.36)}
+.sns-list li{border-bottom-color:rgba(201,151,79,.17)}
+.sns-list .plat small{color:#9c8b72}
+.sns-list .handle{color:var(--amber-pale)}
+.sns-list a.handle{border-bottom-color:rgba(201,151,79,.6)}
+.reel{border-top-color:rgba(201,151,79,.34);background:transparent}
+.reel .r-tag{color:var(--amber)}
+.reel .names{color:var(--amber-pale)}
+.recruit-fig{border:1px solid rgba(201,151,79,.3)}
+.recruit-fig figcaption{color:#9c8b72}
+.wage-label{border-color:var(--amber);color:var(--amber-pale)}
+.back-box{border-color:rgba(201,151,79,.6)}
+.addr-line{color:#c9b998}
+.addr-line b{color:#f6edda}
+.addr-line .floor{background:var(--amber);color:#211305}
+#map,#map-fallback{border-color:rgba(201,151,79,.44);background:#171310}
+.map-credit{color:#9c8b72}
+.route-sub{color:#9c8b72}
+.route::before{background:repeating-linear-gradient(180deg,var(--amber) 0 7px,transparent 7px 13px)}
+.route .dot{background:#211e1b;border-color:var(--amber);color:var(--amber-pale)}
+.route li:last-child .dot{background:var(--amber);color:#211305;border-color:var(--amber)}
+.route p b{color:var(--amber-pale)}
+footer{border-top:1px solid rgba(201,151,79,.3);box-shadow:inset 0 4px 0 var(--wood-dark)}
+footer p,footer li{color:#c9b998}
+footer h4{color:var(--amber)}
+footer a{color:#ece1cf;border-bottom-color:rgba(201,151,79,.5)}
+.foot-note{border-top-color:rgba(201,151,79,.2);color:#9c8b72}
+.bottom-bar{background:rgba(11,9,8,.97);border-top-color:rgba(201,151,79,.36)}
+.bottom-bar .bb-price{border-color:rgba(236,225,207,.5);color:#ece1cf}
+.pin{background:var(--amber-deep)}
+.pin--on{background:#ece1cf;color:#7c541f}
+
+@media(max-width:900px){
+  .photo-wide img{aspect-ratio:4/3}
+  .photo-wide figcaption{padding:0 22px}
+  .logo-card{max-width:320px}
+}
+@media(max-width:720px){
+  .eyebrow{letter-spacing:.34em}
+  .hero-rate{padding-top:18px}
+}
+</style>
 </head>
 <body>
 
