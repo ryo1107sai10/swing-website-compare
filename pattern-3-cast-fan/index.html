@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>SWING キャスト・ファン｜アニメ・アニソンの SWING 歌舞伎町</title>
 <meta name="description" content="歌舞伎町のアニメ・アニソンのカフェ＆バーSWING。私服のキャスト17名、今夜の出勤、推し登録、1週間シフト、ブログ、リモートドリンク、料金。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Yusei+Magic&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#050505; --panel:#0c0b0d; --panel2:#121013;
@@ -599,6 +599,258 @@ footer .f-links a:hover{color:var(--pink-l)}
   html{scroll-behavior:auto}
   *{transition:none!important}
 }
+
+/* ============================================================
+   Pattern 3 redesign: 推し活チェキアルバム
+   白いアルバム台紙 × パステルピンク / ミント / 黄色のステッカー
+   チェキの白枠・マスキングテープ・手書きメモ・ハートのスタンプ
+   ============================================================ */
+:root{
+  --bg:#fffdf7; --panel:#ffffff; --panel2:#fff7fa;
+  --ink:#3d2c35; --muted:#6e5763; --faint:#9a7f8c;
+  --pink:#e0447c; --pink-d:#c92f68; --pink-l:#ff8fb8;
+  --pink-soft:#ffe3ee; --mint:#2fae8f; --mint-soft:#d9f4ec;
+  --yellow:#e8a90c; --yellow-soft:#fff0c2;
+  --grad:linear-gradient(135deg,#ff8fb8 0%,#f2608f 55%,#e0447c 100%);
+  --line:#f3d7e2; --line-dim:#f6e3ec;
+  --shadow:0 3px 0 rgba(224,68,124,.10),0 14px 30px rgba(180,110,140,.14);
+}
+html{overflow-x:clip}
+body{background-color:var(--bg);color:var(--ink);
+  font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;
+  background-image:
+    radial-gradient(circle,rgba(255,143,184,.20) 2.2px,transparent 2.6px),
+    radial-gradient(circle,rgba(47,174,143,.16) 2.2px,transparent 2.6px);
+  background-size:56px 56px,56px 56px;background-position:0 0,28px 28px;
+  overflow-x:clip}
+.serif{font-family:"Zen Maru Gothic",sans-serif}
+.pink-grad{background:linear-gradient(100deg,#e0447c,#f2608f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sample{color:var(--pink-d);border:1.5px dashed var(--pink-l);background:#fff0f6;font-weight:800}
+::selection{background:var(--pink-soft)}
+
+/* 見出しは丸ゴシック、メモ・キャプションは手書き風 */
+.hero h1,.sec-head h2,.cast-intro h2,.words-grid h2,.ticket .name,.cast-card h3,
+.post .who,.post h3,.review .r-title,.remote-card h3,.price-card h3,.access-card h3,
+.coupon .c-main,.recruit h3,.reel-note h3,.staff-note .who,.empty-oshi .big,
+.wall a,.roster .wall-label,.rating-row .num,.cast-intro .count,.day .dnum,
+.menu .pr,.price-card td.p,.recruit .wage,.coupon .c-main .yen,.photos figcaption{
+  font-family:"Zen Maru Gothic","M PLUS Rounded 1c",sans-serif}
+.hero .quote,.logo-card .cap,.photos figcaption,.day .memo,.cast-card .note .few,
+.store-words blockquote{font-family:"Yusei Magic","M PLUS Rounded 1c",sans-serif}
+
+/* グラフィティ文字：白地にピンク、ミントと黄色の影 */
+.graffiti{color:#fff;-webkit-text-stroke:2px var(--pink);
+  text-shadow:3px 3px 0 #ffd166,6px 6px 0 rgba(47,174,143,.55)}
+.brand .lockup,footer .lockup{color:var(--muted)}
+
+/* チェキカード：白枠＋やわらかい影＋マスキングテープ */
+.frame{background:#fff;border:1px solid #f6e0ea;border-radius:14px;box-shadow:var(--shadow)}
+.frame::before{content:"";position:absolute;top:-13px;left:50%;right:auto;bottom:auto;
+  width:104px;height:27px;transform:translateX(-50%) rotate(-3deg);z-index:4;pointer-events:none;
+  background:repeating-linear-gradient(45deg,rgba(255,143,184,.55) 0 10px,rgba(255,195,218,.55) 10px 20px);
+  border-left:2px dashed rgba(255,255,255,.85);border-right:2px dashed rgba(255,255,255,.85);
+  border-radius:2px}
+.frame:nth-of-type(3n)::before{background:repeating-linear-gradient(45deg,rgba(94,209,181,.55) 0 10px,rgba(178,240,221,.55) 10px 20px);transform:translateX(-50%) rotate(2.5deg)}
+.frame:nth-of-type(3n+1)::before{background:repeating-linear-gradient(45deg,rgba(255,209,102,.65) 0 10px,rgba(255,231,160,.65) 10px 20px);transform:translateX(-50%) rotate(-1.5deg)}
+.corner{display:none}
+
+/* header */
+header{background:rgba(255,253,247,.92);border-bottom:2px dashed var(--pink-soft)}
+header nav a{color:var(--muted)}
+header nav a:hover{color:var(--pink-d);background:var(--pink-soft)}
+header .tel{background:var(--pink);color:#fff;box-shadow:0 4px 0 rgba(201,47,104,.35)}
+
+/* hero */
+.date-chip{background:var(--yellow-soft);border:2px solid #fff;box-shadow:0 3px 10px rgba(232,169,12,.28);
+  transform:rotate(-2deg);color:#7a5a08}
+.date-chip .d{color:var(--pink-d)}
+.hero .quote{border-left:none;background:#fffbe8;border-radius:6px;padding:20px 22px 16px;
+  color:#5c4a3a;box-shadow:0 10px 24px rgba(200,160,60,.16);transform:rotate(-.6deg);position:relative}
+.hero .quote::before{content:"";position:absolute;top:-12px;left:34px;width:88px;height:24px;transform:rotate(-4deg);
+  background:repeating-linear-gradient(45deg,rgba(94,209,181,.55) 0 10px,rgba(178,240,221,.55) 10px 20px);
+  border-left:2px dashed rgba(255,255,255,.85);border-right:2px dashed rgba(255,255,255,.85)}
+.hero .quote .src{color:#a08a6a}
+.hero-facts>span{border:2px solid #fff;box-shadow:0 3px 10px rgba(180,110,140,.16);color:var(--muted);font-weight:800}
+.hero-facts>span:nth-child(4n+1){background:var(--pink-soft);transform:rotate(-1.2deg)}
+.hero-facts>span:nth-child(4n+2){background:var(--mint-soft);transform:rotate(1deg)}
+.hero-facts>span:nth-child(4n+3){background:var(--yellow-soft);transform:rotate(-.8deg)}
+.hero-facts>span:nth-child(4n){background:#ffeef5;transform:rotate(1.2deg)}
+.hero-facts b{color:var(--pink-d)}
+.btn.pink{background:var(--pink);color:#fff;box-shadow:0 5px 0 rgba(201,47,104,.4)}
+.btn.pink:hover{box-shadow:0 7px 0 rgba(201,47,104,.4)}
+.btn.ghost{border:2px solid var(--pink-l);color:var(--pink-d);background:#fff}
+.btn.ghost:hover{border-color:var(--pink);color:var(--pink-d);background:#fff0f6}
+
+/* ロゴは大きなチェキ */
+.logo-card{padding:20px 20px 26px;transform:rotate(1.6deg);border-radius:10px}
+.logo-card img{border:none;border-radius:5px;width:min(360px,100%)}
+.logo-card .cap{color:var(--muted);font-size:.92rem}
+.logo-card .cap b{color:var(--pink-d)}
+.rating-row .stars{color:#f5b301}
+.rating-row .lbl{color:var(--muted)}
+.rating-note{color:var(--faint)}
+
+/* 名前の壁＝ステッカーの壁 */
+.roster .wall-label{font-size:1.15rem}
+.wall{gap:13px}
+.wall a{border:3px solid #fff;border-radius:99px;background:var(--pink-soft);color:#8f2450;
+  box-shadow:0 4px 12px rgba(180,110,140,.22);padding:10px 24px}
+.wall a::after{display:none}
+.wall a:nth-child(4n+1){background:var(--pink-soft);transform:rotate(-2deg)}
+.wall a:nth-child(4n+2){background:var(--mint-soft);color:#14634f;transform:rotate(1.6deg)}
+.wall a:nth-child(4n+3){background:var(--yellow-soft);color:#7a5a08;transform:rotate(-1.2deg)}
+.wall a:nth-child(4n){background:#ffeef5;color:#8f2450;transform:rotate(2deg)}
+.wall a:hover{border-color:#fff;color:var(--pink-d);transform:rotate(0deg) translateY(-3px) scale(1.05)}
+.wall .plus{color:var(--faint)}
+
+/* sections */
+.sec-head h2{position:relative;padding-left:52px}
+.sec-head h2::before{content:"♥";position:absolute;left:0;top:50%;transform:translateY(-50%) rotate(-8deg);
+  width:40px;height:40px;border-radius:50%;background:var(--pink);color:#fff;border:3px solid #fff;
+  box-shadow:0 4px 12px rgba(224,68,124,.35);display:flex;align-items:center;justify-content:center;
+  font-size:1.05rem;font-family:"M PLUS Rounded 1c",sans-serif}
+.sec-head .when{color:#14634f;background:var(--mint-soft);border:2px solid #fff;border-radius:99px;
+  padding:5px 18px;box-shadow:0 3px 10px rgba(47,174,143,.22);transform:rotate(1.4deg)}
+.lead{color:var(--muted)}
+.rule{height:8px;border-radius:99px;opacity:.85;
+  background:repeating-linear-gradient(90deg,#ffb3d1 0 34px,#a8e6cf 34px 68px,#ffe29a 68px 102px)}
+
+/* 今夜の出勤＝チェキの列 */
+.ticket{border-radius:10px;padding:30px 18px 24px}
+.ticket:nth-child(odd){transform:rotate(-1.4deg)}
+.ticket:nth-child(even){transform:rotate(1.3deg)}
+.ticket .time{color:var(--mint);font-weight:800}
+.ticket .name{color:var(--ink)}
+.ticket .real{background:var(--pink);color:#fff}
+.ticket .samp{border:1.5px dashed var(--pink-l);color:var(--pink-d);background:#fff0f6}
+.ticket .more{color:var(--muted)}
+.ticket .more:hover{color:var(--pink-d)}
+
+/* 推しボタン＝ハートのスタンプ */
+.oshi-btn{border:2px dashed var(--pink-l);background:#fff;color:var(--pink-d)}
+.oshi-btn:hover{background:#fff0f6}
+.oshi-btn[aria-pressed="true"]{background:#fff;border:2.5px solid var(--pink);color:var(--pink-d);
+  box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5.5px var(--pink-soft),0 4px 12px rgba(224,68,124,.28);
+  transform:rotate(-3deg)}
+.oshi-btn[aria-pressed="true"] svg{fill:var(--pink);stroke:var(--pink)}
+
+/* キャスト＝チェキカード（名前が写真窓） */
+.cast-intro .count small{color:var(--faint)}
+.filterbar{background:rgba(255,253,247,.94);border-top:2px dashed var(--pink-soft);border-bottom:2px dashed var(--pink-soft)}
+.seg{border:2px solid var(--pink-soft);background:#fff}
+.seg button{color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--pink);color:#fff}
+.oshi-count{color:var(--muted)}
+.oshi-count b{color:var(--pink-d)}
+.filterbar .hint{color:var(--faint)}
+.cast-card{border-radius:10px;padding:20px 18px 22px}
+.cast-card:nth-child(odd){transform:rotate(-.9deg)}
+.cast-card:nth-child(even){transform:rotate(.9deg)}
+.cast-card .no{color:var(--faint)}
+.cast-card h3{border-radius:8px;padding:26px 8px 22px;margin:8px 0 14px;color:#8f2450;background:var(--pink-soft)}
+.cast-card:nth-child(4n+2) h3{background:var(--mint-soft);color:#14634f}
+.cast-card:nth-child(4n+3) h3{background:var(--yellow-soft);color:#7a5a08}
+.cast-card:nth-child(4n) h3{background:#ffeef5;color:#8f2450}
+.cast-card .note{color:var(--muted)}
+.cast-card .note .tag{border:none;background:#fff0f6;color:var(--pink-d);box-shadow:inset 0 0 0 1.5px var(--pink-soft)}
+.cast-card .note .few{color:#a08a94}
+.empty-oshi p{color:var(--muted)}
+.staff-note .who{color:var(--pink-d)}
+.staff-note p{color:var(--muted)}
+
+/* シフト＝アルバムの週間ページ */
+.day{border-radius:12px}
+.day.today{border-color:var(--pink-l);box-shadow:0 0 0 2px var(--pink-soft),var(--shadow);background:#fff7fa}
+.day .dow{color:var(--faint)}
+.day.today .dow{color:var(--pink-d)}
+.day li{border:none;background:#fdf3f7;border-radius:99px;color:var(--muted);padding:5px 13px}
+.day li .tm{color:var(--faint)}
+.day li.oshi{background:var(--pink);color:#fff;box-shadow:0 3px 10px rgba(224,68,124,.32)}
+.day li.oshi .tm{color:#ffd7e8}
+.day .memo{color:var(--pink-d)}
+.today-tag{background:var(--yellow-soft);color:#7a5a08;border:2px solid #fff;box-shadow:0 3px 8px rgba(232,169,12,.3);transform:rotate(-3deg)}
+
+/* 店の言葉＝手書きメモ、写真＝チェキ */
+.store-words blockquote{border-radius:6px;color:#5c4a3a;font-weight:400}
+.store-words blockquote:nth-child(1){background:#fffbe8;transform:rotate(-.7deg)}
+.store-words blockquote:nth-child(2){background:#f2fbf7;transform:rotate(.7deg)}
+.store-words blockquote:nth-child(3){background:#fff5f9;transform:rotate(-.5deg)}
+.store-words .src{color:#a08a94;font-family:"M PLUS Rounded 1c",sans-serif}
+.photos figure{border-radius:10px;padding:12px 12px 14px}
+.photos figure:nth-child(odd){transform:rotate(-1.5deg)}
+.photos figure:nth-child(even){transform:rotate(1.5deg)}
+.photos img{border-radius:5px}
+.photos figcaption{color:var(--muted);font-size:.9rem;text-align:center}
+.reel-note p{color:var(--muted)}
+.reel-note b{color:var(--pink-d)}
+.sns-line{color:var(--muted)}
+.sns-line b{color:var(--pink-d)}
+.sns-line a{color:var(--ink)}
+
+/* ブログ・口コミ＝メモカード */
+.post,.review{border-radius:12px}
+.post:nth-child(odd),.review:nth-child(odd){transform:rotate(-.7deg)}
+.post:nth-child(even),.review:nth-child(even){transform:rotate(.7deg)}
+.post .who{color:var(--pink-d)}
+.post time{color:var(--mint)}
+.post p,.review p{color:var(--muted)}
+.post .where{color:var(--faint)}
+.review .r-meta span{border:none;background:#fdf3f7;color:var(--muted)}
+.review .r-meta .visits{background:var(--pink-soft);color:#8f2450}
+.rating-context{border:2px dashed var(--pink-l);background:#fff7fa;border-radius:14px;color:var(--muted)}
+.rating-context b{color:var(--pink-d)}
+
+/* リモート・料金＝アルバムのメニュー表 */
+.remote-card .sub{color:var(--faint)}
+.menu li{border-bottom:2px dotted #f3d7e2}
+.menu .nt{color:var(--faint)}
+.menu .pr{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--pink-d)}
+.remote-note{color:var(--muted)}
+.remote-note b{color:var(--ink)}
+.remote-note a{color:var(--pink-d)}
+.price-card .r-sub{color:var(--faint)}
+.price-card td{border-bottom:2px dotted #f3d7e2;color:var(--muted)}
+.price-card td:first-child{color:var(--ink)}
+.price-card td.p{color:var(--ink)}
+.price-card td.p small{color:var(--faint)}
+.price-card td.p .taxin{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--pink-d)}
+.price-card .note{color:var(--muted)}
+.coupon{background:#fffbe8;border:2.5px dashed #f0c94e}
+.coupon .c-label{color:var(--yellow)}
+.coupon .c-main .yen{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--pink-d)}
+.coupon p{color:var(--muted)}
+.coupon ul{color:var(--muted)}
+.coupon li::before{color:var(--pink)}
+.access-card dt{color:var(--pink-d)}
+.access-card dd{color:var(--muted)}
+.access-card dd b{color:var(--ink)}
+.access-card a{color:var(--ink)}
+.access-card .sns{border-top:2px dotted #f3d7e2;color:var(--muted)}
+.access-card .sns b{color:var(--pink-d)}
+.recruit img{border:none;border-radius:8px;transform:rotate(-1.2deg);box-shadow:var(--shadow)}
+.recruit .wage{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--pink-d)}
+.recruit p{color:var(--muted)}
+.badges>span{background:var(--pink-soft);color:#8f2450;border:2px solid #fff;box-shadow:0 3px 10px rgba(180,110,140,.2)}
+.badges>span:nth-child(2){background:var(--mint-soft);color:#14634f;transform:rotate(-1.5deg)}
+.badges>span:nth-child(3){background:var(--yellow-soft);color:#7a5a08;transform:rotate(1.5deg)}
+.badges>span.outline{background:#fff;border:2px dashed var(--pink-l);color:var(--pink-d);border-radius:99px}
+
+/* footer */
+footer{border-top:2px dashed var(--pink-soft);background:rgba(255,247,250,.7)}
+footer p{color:var(--faint)}
+footer .f-links a{color:var(--muted)}
+footer .f-links a:hover{color:var(--pink-d)}
+
+@media (max-width:680px){
+  .sec-head h2{padding-left:46px}
+  .sec-head h2::before{width:34px;height:34px;font-size:.92rem}
+  .logo-card{transform:rotate(.8deg)}
+  .cast-card h3{padding:20px 6px 16px}
+  .frame::before{width:84px;height:24px;top:-11px}
+}
+@media (prefers-reduced-motion:reduce){
+  .wall a,.ticket,.cast-card,.post,.review,.photos figure{transform:none}
+}
 </style>
 
 <!-- リモートドリンク / オンライン -->
@@ -728,7 +980,7 @@ footer .f-links a:hover{color:var(--pink-l)}
       <div class="r-copy">
         <h3><span class="nb">アニメ・アニソンが</span><span class="nb">好きな</span><br><span class="nb">女の子大募集！</span></h3>
         <div class="wage">時給 5,500円〜</div>
-        <p><span class="nb">全額日払いで</span><span class="nb">入店祝い金がある、</span><span class="nb">アニメ・アニソン</span><span class="nb">コンカフェ。</span><span class="nb">私服のまま、</span><span class="nb">好きなアニメの話を</span><span class="nb">しながら働けます。</span><span class="nb">このページの</span><span class="nb">黒・白・ピンクと</span><span class="nb">二重枠のデザインは、</span><span class="nb">この求人バナー</span><span class="nb">そのものから</span><span class="nb">来ています。</span></p>
+        <p><span class="nb">全額日払いで</span><span class="nb">入店祝い金がある、</span><span class="nb">アニメ・アニソン</span><span class="nb">コンカフェ。</span><span class="nb">私服のまま、</span><span class="nb">好きなアニメの話を</span><span class="nb">しながら働けます。</span><span class="nb">この求人バナーは</span><span class="nb">店の実物そのまま、</span><span class="nb">チェキみたいに</span><span class="nb">貼ってあります。</span></p>
         <div class="badges">
           <span class="outline"><span class="nb">バック率 40%</span> <span class="nb">でしっかり稼げる</span></span>
           <span>罰金なし</span>
