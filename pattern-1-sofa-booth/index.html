@@ -20,18 +20,26 @@
   --line:rgba(255,255,255,.28); --line-soft:rgba(255,255,255,.14);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:"Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:clip}
+img,svg{max-width:100%}
+body{font-family:"Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:auto-phrase;line-break:strict;overflow-wrap:break-word}
 img{display:block;max-width:100%}
 a{color:inherit}
 .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
 .serif{font-family:"Noto Serif JP",serif}
 .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 section{padding:92px 0}
-h2{font-family:"Noto Serif JP",serif;font-weight:900;font-size:clamp(30px,4.4vw,48px);line-height:1.45;letter-spacing:.02em;text-wrap:balance}
+h2{font-family:"Noto Serif JP",serif;font-weight:900;font-size:clamp(30px,4.4vw,48px);line-height:1.45;letter-spacing:.02em}
 .lead{color:var(--ink2);max-width:40em;margin-top:18px}
 .lead strong{color:#fff}
-.eyebrow{font-size:12px;font-weight:900;letter-spacing:.34em;color:var(--pink);margin-bottom:16px}
+.eyebrow{font-size:12px;font-weight:900;letter-spacing:.34em;color:var(--pink);margin-bottom:16px;white-space:nowrap}
+/* 改行: 文節（.ph）単位で折り返し、数字＋単位（.nb）は割らない */
+.ph{display:inline-block}
+.nb{white-space:nowrap}
+.btn,.pill,.bottom-bar a,.tel-pill,.name-wall .nm,.today-names span,.seg button,.chips button,.sim .lbl,.total .t-lbl,.hero-kicker{white-space:nowrap}
+.wage-num,.back-box b,.coupon .c-price .grad-text,.total .t-val,.score-box .num,.hero-rate .score,.menu-board .yen,.r-yen,.stepper .val,.breakdown div span:last-child{white-space:nowrap}
+h1,h2,h3,.r-name,.menu-board .what,.blog-list .ttl,.route h3{word-break:auto-phrase;line-break:strict}
+.remote-list li>div,.menu-board .what,.sns-list .plat,.remote-group,.panel,.sim,.score-box{min-width:0}
 
 /* ===== グラフィティSWING（再現） ===== */
 .graffiti{display:inline-block;transform:rotate(-4deg) skewX(-6deg);line-height:1}
@@ -71,7 +79,7 @@ h2{font-family:"Noto Serif JP",serif;font-weight:900;font-size:clamp(30px,4.4vw,
 
 .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.12fr .62fr;gap:52px;align-items:center;padding:56px 0 64px}
 .hero-kicker{font-family:"Noto Serif JP",serif;font-weight:700;letter-spacing:.3em;font-size:14px;color:var(--pink-pale)}
-h1{font-family:"Noto Serif JP",serif;font-weight:900;font-size:clamp(33px,5.2vw,58px);line-height:1.48;margin:20px 0 22px;text-wrap:balance}
+h1{font-family:"Noto Serif JP",serif;font-weight:900;font-size:clamp(33px,5.2vw,58px);line-height:1.48;margin:20px 0 22px}
 h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-sub{color:#eadfe8;max-width:34em}
 .hero-sub strong{color:#fff}
@@ -111,7 +119,7 @@ h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;
 .photo-wide img{width:100%;aspect-ratio:21/10;object-fit:cover;border:1.5px solid rgba(255,255,255,.7)}
 .photo-wide figcaption{font-size:12.5px;color:var(--muted);margin-top:12px}
 .sofa-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;margin-top:52px;align-items:start}
-.room-word{font-size:clamp(21px,2.6vw,28px);font-weight:700;line-height:1.85;margin-bottom:24px;text-wrap:balance}
+.room-word{font-size:clamp(21px,2.6vw,28px);font-weight:700;line-height:1.85;margin-bottom:24px}
 .room-word em{font-style:normal;color:var(--pink-pale)}
 .sofa-text>p{color:var(--ink2);margin-bottom:18px}
 .sofa-text>p strong{color:#fff}
@@ -200,15 +208,15 @@ h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;
 .stepper .val{font-size:23px;font-weight:900;min-width:72px;text-align:center;font-variant-numeric:tabular-nums}
 .stepper .val small{font-size:13px;color:var(--muted)}
 .breakdown{margin-top:28px;border-top:1px dashed var(--line);padding-top:16px;font-size:13.5px;font-variant-numeric:tabular-nums}
-.breakdown div{display:flex;justify-content:space-between;gap:16px;padding:3px 0;color:var(--ink2)}
-.total{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:1.5px solid #fff;margin-top:14px;padding-top:14px}
+.breakdown div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:3px 0;color:var(--ink2)}
+.total{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;border-top:1.5px solid #fff;margin-top:14px;padding-top:14px}
 .total .t-lbl{font-weight:900;letter-spacing:.12em;font-size:14px}
 .total .t-val{font-size:44px;font-weight:900;line-height:1.1}
 .total .t-val small{font-size:18px}
 @media(max-width:900px){.price-grid{grid-template-columns:1fr;gap:44px}.sim{padding:34px 24px 28px}.sim-rows{grid-template-columns:1fr}}
 
 .coupons{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;margin-top:56px}
-.coupon{padding:38px 40px}
+.coupon{padding:38px 40px;min-width:0}
 .coupon .c-tag{font-size:12px;font-weight:900;letter-spacing:.24em;color:var(--pink)}
 .coupon h3{font-size:28px;font-weight:900;line-height:1.45;margin:10px 0 6px}
 .coupon .c-price{font-size:44px;font-weight:900;line-height:1.25}
@@ -250,16 +258,16 @@ h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;
 .reel p{font-size:15px;margin-top:10px;color:var(--ink2)}
 .reel p strong{color:#fff}
 .reel .names{font-weight:700;color:var(--pink-pale);margin-top:12px;font-size:16px}
-@media(max-width:900px){.sns-grid{grid-template-columns:1fr;gap:36px}.sns-list li{flex-wrap:wrap}.sns-list .handle{white-space:normal;word-break:break-all}}
+@media(max-width:900px){.sns-grid{grid-template-columns:1fr;gap:36px}.sns-list li{flex-wrap:wrap}.sns-list .handle{white-space:normal;overflow-wrap:break-word}}
 
 .recruit-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 .recruit-fig{padding:20px 20px 16px}
 .recruit-fig img{width:100%;aspect-ratio:7/5;object-fit:cover}
 .recruit-fig figcaption{font-size:12.5px;color:var(--muted);line-height:1.75;margin-top:14px}
-.wage{display:flex;align-items:center;gap:18px;margin-top:30px}
+.wage{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:30px}
 .wage-label{border:1.5px solid #fff;padding:8px 12px;font-size:17px;font-weight:900;line-height:1.5;text-align:center}
 .wage-num{font-size:clamp(52px,7vw,76px);font-weight:900;line-height:1.1}
-.back-box{display:inline-block;border:1.5px solid rgba(255,255,255,.8);padding:12px 26px;font-size:19px;font-weight:700;margin-top:24px}
+.back-box{display:inline-block;max-width:100%;border:1.5px solid rgba(255,255,255,.8);padding:12px 26px;font-size:19px;font-weight:700;margin-top:24px}
 .back-box b{font-size:34px;font-weight:900}
 @media(max-width:900px){.recruit-grid{grid-template-columns:1fr;gap:40px}}
 
@@ -343,13 +351,13 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,25
     <div class="hero-grid">
       <div>
         <p class="hero-kicker">歌舞伎町のオアシス</p>
-        <h1>お互いの好きなアニメについて<span class="hl">プレゼンし合ったり</span>しながら楽しく過ごせるSWING！</h1>
+        <h1><span class="ph">お互いの好きな</span><span class="ph">アニメについて</span><span class="hl ph">プレゼンし合ったり</span><span class="ph">しながら</span><span class="ph">楽しく</span><span class="ph">過ごせるSWING！</span></h1>
         <p class="hero-sub">これは店の公式の言葉です。歌舞伎町のダーマビル5階、黒を基調に間接照明の、広すぎずこぢんまりとした空間。衣装ではなく<strong>普段通りの私服姿</strong>のキャストと、ソファに座ってアニメの話をして、カラオケで一緒に歌う。それがSWINGの夜です。</p>
         <div class="hero-cta">
           <a class="btn btn-pink" href="#price">料金を計算する</a>
           <a class="btn btn-ghost" href="#access">トー横からの道順</a>
         </div>
-        <p class="hero-rate"><span class="score grad-text">4.98</span><span class="stars">★★★★★</span> ポケパラ評価 4.98 / 5（93件）<br>※初回クーポンの利用には、会計前の口コミ投稿が条件です。点数はその前提でご覧ください。</p>
+        <p class="hero-rate"><span class="score grad-text">4.98</span><span class="stars">★★★★★</span> ポケパラ評価 <span class="nb">4.98 / 5（93件）</span><br>※初回クーポンの利用には、会計前の口コミ投稿が条件です。点数はその前提でご覧ください。</p>
       </div>
       <figure class="frame logo-card">
         <svg class="corner tl" viewBox="0 0 64 64" aria-hidden="true"><use href="#floral"/></svg>
@@ -363,10 +371,10 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,25
   </div>
   <div class="hero-strip">
     <div class="wrap hero-strip-in">
-      <div class="cell"><p class="big">カウンター5 <small>＋</small> テーブル10</p><p>おひとり様でも、団体なら貸切みたいに</p></div>
-      <div class="cell"><p class="big">60分 ¥4,840 <small>税・サ込</small></p><p>本体¥4,000＋税10%＋サービス10%</p></div>
+      <div class="cell"><p class="big"><span class="nb">カウンター5</span> <small>＋</small> <span class="nb">テーブル10</span></p><p>おひとり様でも、団体なら貸切みたいに</p></div>
+      <div class="cell"><p class="big"><span class="nb">60分</span> <span class="nb">¥4,840</span> <small class="nb">税・サ込</small></p><p><span class="nb">本体¥4,000</span>＋<span class="nb">税10%</span>＋<span class="nb">サービス10%</span></p></div>
       <div class="cell"><p class="big">カラオケ無料</p><p>歌い放題。アニソン好きは18時に集合</p></div>
-      <div class="cell"><p class="big">スタッフ22名</p><p>20代前半中心・私服で接客</p></div>
+      <div class="cell"><p class="big"><span class="nb">スタッフ22名</span></p><p>20代前半中心・私服で接客</p></div>
     </div>
   </div>
 </header>
@@ -400,7 +408,7 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,25
         <ul class="seat-facts">
           <li>カウンター <b>5席</b></li><li>テーブル <b>10席</b></li>
           <li>営業 <b>18:00〜LAST</b>・年中無休</li><li>カード <b>利用可</b></li>
-          <li>ドリンク <b>焼酎・ウイスキー・ソフトドリンク</b></li>
+          <li>ドリンク <b>焼酎・<span class="nb">ウイスキー</span>・<span class="nb">ソフトドリンク</span></b></li>
         </ul>
       </div>
       <div class="sofa-photos">
@@ -443,7 +451,7 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,25
 <section id="cast">
   <div class="wrap">
     <div class="cast-head">
-      <div><p class="eyebrow">CAST</p><h2>名前だけ、先に<br>覚えてきてください。</h2></div>
+      <div><p class="eyebrow">CAST</p><h2><span class="ph">名前だけ、</span><span class="ph">先に</span><br><span class="ph">覚えてきて</span><span class="ph">ください。</span></h2></div>
       <p>スタッフは22名、20代前半が中心で、私服で接客します。顔写真はここには載せません——<strong>私服姿は、来てからの新鮮さ</strong>として取っておいてください。まずは名前を。</p>
     </div>
     <div class="name-wall frame" aria-label="キャスト名一覧">
@@ -485,10 +493,10 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,25
     <div class="price-grid">
       <div>
         <p class="eyebrow">PRICE</p>
-        <h2>会計が明瞭、と<br>口コミに書かれる店の、<span class="grad-text">料金表。</span></h2>
+        <h2><span class="ph">会計が明瞭、と</span><br><span class="ph">口コミに書かれる</span><span class="ph">店の、</span><span class="grad-text ph">料金表。</span></h2>
         <p class="lead">「会計が明瞭です」「料金を明確に説明してもらえた」——口コミで繰り返し挙がるのが、料金の分かりやすさです。だからここでも、本体価格と税・サービス込の両方を並べます。</p>
         <div class="menu-board">
-          <div class="row"><p class="what">60分<small>焼酎・ウイスキー・ソフトドリンク</small></p><p class="yen serif">¥4,000<small>税・サ込 ¥4,840</small></p></div>
+          <div class="row"><p class="what">60分<small>焼酎・<span class="nb">ウイスキー</span>・<span class="nb">ソフトドリンク</span></small></p><p class="yen serif">¥4,000<small>税・サ込 ¥4,840</small></p></div>
           <div class="row"><p class="what">延長 30分<small>ソファから立たずにどうぞ</small></p><p class="yen serif">¥2,500<small>税・サ込 ¥3,025</small></p></div>
           <div class="row"><p class="what">キャストドリンク<small>一緒に飲む一杯</small></p><p class="yen serif">¥1,000〜<small>税・サ込 ¥1,210〜</small></p></div>
           <div class="row"><p class="what">カラオケ<small>歌い放題</small></p><p class="yen serif grad-text">無料<small>追加料金なし</small></p></div>
@@ -530,7 +538,7 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,25
         <svg class="corner br" viewBox="0 0 64 64" aria-hidden="true"><use href="#floral"/></svg>
         <p class="c-tag">初めての方へ ・ クーポン1</p>
         <h3 class="serif">初回70分クーポン</h3>
-        <p class="c-price serif"><span class="grad-text">¥3,630</span> <small>税・サービス込（本体¥3,000・税サ別）</small></p>
+        <p class="c-price serif"><span class="grad-text">¥3,630</span> <small><span class="nb">税・サービス込</span>（<span class="nb">本体¥3,000</span>・<span class="nb">税サ別</span>）</small></p>
         <ul>
           <li>通常60分¥4,840（税・サ込）のところ、<strong>初回は70分で¥3,630</strong></li>
           <li>入店時に<strong>クーポンを提示</strong>してください（「ポケパラ見た」でも）</li>
@@ -559,7 +567,7 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,25
 <section id="remote">
   <div class="wrap">
     <p class="eyebrow">REMOTE / ONLINE</p>
-    <h2>来られない夜は、<br><span class="grad-text">リモートで乾杯。</span></h2>
+    <h2>来られない夜は、<br><span class="grad-text ph">リモートで</span><span class="grad-text ph">乾杯。</span></h2>
     <p class="lead">以下は<strong>BASEショップのリモートメニュー</strong>です。価格はショップ掲載の税込価格です。注文はBASEショップからどうぞ。</p>
     <p style="margin-top:20px"><a class="btn btn-pink" href="https://anisonswingv.theshop.jp" target="_blank" rel="noopener">BASEショップを開く</a></p>
 
@@ -604,7 +612,7 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,25
           <li><div><p class="r-name">ヴーヴ・クリコ ホワイト</p></div><p class="r-yen serif">¥59,400</p></li>
           <li><div><p class="r-name">オリジナルシャンパン ロゼ</p></div><p class="r-yen serif">¥66,000</p></li>
           <li><div><p class="r-name">モエ・エ・シャンドン N.I.R</p></div><p class="r-yen serif">¥72,600</p></li>
-          <li><div><p class="r-name">ドン ペリニヨン ヴィンテージ</p></div><p class="r-yen serif">¥158,400</p></li>
+          <li><div><p class="r-name">ドン ペリニヨン <span class="nb">ヴィンテージ</span></p></div><p class="r-yen serif">¥158,400</p></li>
           <li><div><p class="r-name">ANGEL NV Brut Black</p></div><p class="r-yen serif grad-text">¥237,600</p></li>
           <li><div><p class="r-name">ANGEL HALO</p></div><p class="r-yen serif grad-text">¥290,400</p></li>
           <li><div><p class="r-name">ANGEL Rosé White</p></div><p class="r-yen serif grad-text">¥343,200</p></li>
@@ -619,13 +627,13 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,25
   <div class="wrap sns-grid">
     <div>
       <p class="eyebrow">SNS</p>
-      <h2>来る前に、<br><span class="grad-text">店の空気</span>はSNSで。</h2>
+      <h2>来る前に、<br><span class="grad-text ph">店の空気</span><span class="ph">はSNSで。</span></h2>
       <p class="lead">Instagramは<strong>フォロワー32K</strong>。店内の様子も、キャストの素顔に近い投稿も、ここがいちばん早いです。TikTokでは道順動画や割引の案内も出しています。</p>
       <ul class="sns-list">
         <li><p class="plat">Instagram<small>フォロワー32K</small></p><span class="handle">@anison_swingv</span></li>
         <li><p class="plat">X<small>お知らせはこちらでも</small></p><span class="handle">@anison_swingv</span></li>
         <li><p class="plat">TikTok<small>「TikTok見た」で初回70分¥3,000割引</small></p><span class="handle">道順動画あり</span></li>
-        <li><p class="plat">BASEショップ<small>リモートドリンク・グッズ</small></p><a class="handle" href="https://anisonswingv.theshop.jp" target="_blank" rel="noopener">anisonswingv.theshop.jp</a></li>
+        <li><p class="plat">BASEショップ<small>リモートドリンク・グッズ</small></p><a class="handle" href="https://anisonswingv.theshop.jp" target="_blank" rel="noopener">anisonswingv.<wbr>theshop.<wbr>jp</a></li>
       </ul>
     </div>
     <div class="reel-notes">
@@ -662,7 +670,7 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,25
       <h2 class="serif">女の子大募集！</h2>
       <p class="lead">アニメ・アニソンが好きな方へ。全額日払いで入店祝い金があるアニメ・アニソンコンカフェです。</p>
       <p class="wage"><span class="wage-label serif">時<br>給</span><span class="wage-num serif grad-text">5,500円〜</span></p>
-      <p class="back-box serif">バック率 <b class="grad-text">40%</b> でしっかり稼げる</p>
+      <p class="back-box serif"><span class="nb">バック率 <b class="grad-text">40%</b></span> <span class="nb">でしっかり稼げる</span></p>
       <p class="pill-row">
         <span class="pill">罰金なし</span><span class="pill">シフト自由</span><span class="pill">面接交通費支給</span>
       </p>
@@ -675,8 +683,8 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,25
 <section id="access" class="access-sec">
   <div class="wrap">
     <p class="eyebrow">ACCESS</p>
-    <h2>迷った、という口コミに<br>答えます。</h2>
-    <p class="addr-line">東京都新宿区歌舞伎町2-39-8 ダーマビル <span class="floor">5階 BC室</span>　／　<b>18:00〜LAST・年中無休</b>　／　電話 <b>03-6233-9456</b></p>
+    <h2><span class="ph">迷った、</span><span class="ph">という口コミに</span><br>答えます。</h2>
+    <p class="addr-line"><span class="nb">東京都新宿区歌舞伎町2-39-8</span> <span class="nb">ダーマビル</span> <span class="floor">5階 BC室</span>　／　<b class="nb">18:00〜LAST・年中無休</b>　／　電話 <b class="nb">03-6233-9456</b></p>
     <div class="access-grid">
       <div>
         <div id="map" aria-label="SWING（歌舞伎町2-39-8 ダーマビル）周辺の地図"></div>
@@ -709,13 +717,13 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,25
       <div>
         <span class="graffiti" aria-hidden="true"><svg viewBox="0 0 210 62" role="img" aria-label="SWING" style="width:190px;height:auto"><text x="6" y="46" font-size="52" letter-spacing="1">SWING</text></svg></span>
         <p class="lockup" style="margin-top:10px">アニメ・アニソンの <b>SWING</b></p>
-        <p style="margin-top:16px">東京都新宿区歌舞伎町2-39-8 ダーマビル5階BC室<br>18:00〜LAST・年中無休／カウンター5席・テーブル10席</p>
+        <p style="margin-top:16px"><span class="nb">東京都新宿区歌舞伎町2-39-8</span> <span class="nb">ダーマビル5階BC室</span><br><span class="nb">18:00〜LAST・年中無休</span>／<span class="nb">カウンター5席</span>・<span class="nb">テーブル10席</span></p>
       </div>
       <div>
         <h4>CONTACT</h4>
         <ul>
           <li>電話 <a href="tel:0362339456">03-6233-9456</a></li>
-          <li>メール <a href="mailto:swing.japan.swing@gmail.com">swing.japan.swing@gmail.com</a></li>
+          <li>メール <a href="mailto:swing.japan.swing@gmail.com">swing.<wbr>japan.<wbr>swing@<wbr>gmail.<wbr>com</a></li>
           <li>カード利用可</li>
         </ul>
       </div>
@@ -724,7 +732,7 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,25
         <ul>
           <li>Instagram・X <b style="color:#fff">@anison_swingv</b></li>
           <li>TikTok（道順動画・割引案内）</li>
-          <li>BASE <a href="https://anisonswingv.theshop.jp" target="_blank" rel="noopener">anisonswingv.theshop.jp</a></li>
+          <li>BASE <a href="https://anisonswingv.theshop.jp" target="_blank" rel="noopener">anisonswingv.<wbr>theshop.<wbr>jp</a></li>
         </ul>
       </div>
     </div>
@@ -784,11 +792,11 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,25
     var total = Math.round(subtotal * RATE);
     var mins = base.min + state.ext * 30;
     var rows = "";
-    rows += "<div><span>" + base.label + (state.ext ? "＋延長" + (state.ext*30) + "分" : "") +
-            "（" + mins + "分）× " + state.people + "名</span><span>¥" + yen(setTotal) + "</span></div>";
-    rows += "<div><span>キャストドリンク × " + state.drinks + "杯</span><span>¥" + yen(drinkTotal) + "</span></div>";
+    rows += "<div><span>" + base.label + (state.ext ? "＋<span class=\"nb\">延長" + (state.ext*30) + "分</span>" : "") +
+            "（<span class=\"nb\">" + mins + "分）× " + state.people + "名</span></span><span>¥" + yen(setTotal) + "</span></div>";
+    rows += "<div><span>キャストドリンク <span class=\"nb\">× " + state.drinks + "杯</span></span><span>¥" + yen(drinkTotal) + "</span></div>";
     rows += "<div><span>小計</span><span>¥" + yen(subtotal) + "</span></div>";
-    rows += "<div><span>税10%＋サービス料10%</span><span>¥" + yen(total - subtotal) + "</span></div>";
+    rows += "<div><span><span class=\"nb\">税10%</span>＋<span class=\"nb\">サービス料10%</span></span><span>¥" + yen(total - subtotal) + "</span></div>";
     document.getElementById("breakdown").innerHTML = rows;
     document.getElementById("total-val").textContent = yen(total);
     document.getElementById("people-val").textContent = state.people;
