@@ -129,7 +129,10 @@ header nav a:hover{color:#fff8ec;background:rgba(224,166,63,.13)}
   border:1px solid var(--line-dim);border-radius:18px;
   box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .logo-card{padding:26px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.logo-card img{width:min(480px,100%);height:auto;border-radius:12px;border:1px solid var(--line)}
+/* 横長カバー（480×210）：台紙のpadding込みで比率が崩れて横に伸びたり切れたりしないよう、
+   画像そのものの箱（content-box）を480/210に固定し、containで全体を表示する。原寸480pxを超えて拡大しない */
+.logo-card img{box-sizing:content-box;width:min(480px,calc(100% - 20px));height:auto;aspect-ratio:480/210;
+  object-fit:contain;border-radius:12px;border:1px solid var(--line)}
 .logo-card .cap{font-size:.86rem;color:var(--muted);margin-top:16px;line-height:1.85}
 .logo-card .cap b{color:#fff8ec}
 .rating-card{padding:30px 32px;display:flex;flex-direction:column;justify-content:center}
