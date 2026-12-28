@@ -687,6 +687,69 @@ body #loader .loader-line{height:6px;border-radius:255px 8px 225px 8px/8px 225px
 body #loader .loader-sub{font-family:"Permanent Marker",cursive;letter-spacing:.1em;
   text-transform:none;font-size:.95rem;rotate:-1.2deg}
 </style>
+
+<style id="failsafe-css">
+/* ===== iOS・タッチ環境フェイルセーフ =====
+   iPhoneのアプリ内ブラウザ（WebKit）で、スクロール連動のピン留め／マスク拡大が
+   詰まって黒い面のままになり、ヒーローの内容が見えなくなる不具合への対策。
+   タッチ環境と狭い画面ではピン留め演出を一切使わず、内容を静的に必ず表示する。
+   デスクトップ（広い画面・精密ポインタ）では従来の演出と可逆性をそのまま維持する。 */
+
+/* 入場アニメーションが進まなくても、一定時間後にヒーローを必ず表示する
+   （hero-safe はローダー直後の独立スクリプトが付ける） */
+html.hero-safe .hero .date-chip,html.hero-safe .hero .en-label,html.hero-safe .hero-logo,
+html.hero-safe .hero h1,html.hero-safe .hero .quote,html.hero-safe .hero-facts,
+html.hero-safe .hero-cta{opacity:1!important;animation:none!important}
+html.hero-safe .hero .wrap{opacity:1!important}
+html.hero-safe .hero-logo{transform:rotate(-2deg)!important}
+
+@media (pointer:coarse),(max-width:820px){
+  /* ローダーは出さない。アニメーションが詰まっても画面を覆わない */
+  #loader{display:none!important}
+  /* ヒーロー入場アニメーションなし＝最初から全内容が見える */
+  .hero .date-chip,.hero .en-label,.hero-logo,.hero h1,.hero .quote,.hero-facts,.hero-cta{
+    animation:none!important;opacity:1!important}
+  .hero-logo{transform:rotate(-2deg)}
+  .hero .wrap{opacity:1!important}
+  /* 全画面に重なる固定ヴィネットと backdrop-filter は WebKit の合成不具合の
+     引き金になり得るため、タッチ環境では外す（ヒーロー側のヴィネットは残る） */
+  body::after{display:none}
+  header,.date-chip,.hero-facts>span,.mask-caption{
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+
+  /* スポットライト：ピン留めせず、カードを縦に並べて全部見せる */
+  html.js-motion .spotlight{height:auto;padding:64px 0 8px}
+  html.js-motion .spot-sticky{position:static;height:auto;overflow:visible;padding:0}
+  html.js-motion .spot-stage{display:grid;grid-template-columns:1fr;gap:18px;
+    height:auto;margin:28px 20px 0;perspective:none}
+  html.js-motion .spot-card{position:relative;left:auto;top:auto;width:auto;height:auto;
+    min-height:340px;transform:none!important;opacity:1!important;
+    visibility:visible!important;pointer-events:auto!important}
+  html.js-motion .spot-ring,html.js-motion .spot-progress,html.js-motion .spot-hint{
+    display:none!important}
+  .spot-stage{margin-left:20px;margin-right:20px}
+
+  /* マスク拡大：ピン留めもクリップもせず、写真・見出し・キャプションをそのまま見せる */
+  html.js-motion .mask-expand{height:auto;padding:64px 0 0;margin-top:0}
+  .mask-expand,.mask-sticky{position:relative}
+  html.js-motion .mask-sticky{position:relative;height:auto;overflow:visible}
+  html.js-motion .mask-figure{position:relative;inset:auto;height:min(62svh,520px);
+    margin:0 20px;border:2px solid rgba(245,237,224,.35);
+    border-radius:24px 8px 26px 10px/10px 26px 8px 24px;overflow:hidden;
+    box-shadow:0 28px 56px rgba(0,0,0,.6),0 0 40px rgba(242,200,121,.12)}
+  #maskImg{clip-path:none!important;transform:none!important}
+  html.js-motion .mask-frame{display:none!important}
+  html.js-motion .mask-title{left:38px;top:26px;opacity:1!important;transform:none!important}
+  html.js-motion .mask-caption{left:38px;bottom:30px;opacity:1!important;transform:none!important}
+  .mask-figure{margin:0 20px}
+  .mask-title{left:38px;opacity:1!important;transform:none!important}
+  .mask-caption{left:38px;opacity:1!important;transform:none!important}
+}
+@media (max-width:680px){
+  html.js-motion .mask-title,.mask-title{left:36px;top:20px}
+  html.js-motion .mask-caption,.mask-caption{left:36px;bottom:22px}
+}
+</style>
 </head>
 <body>
 <div id="scrollProgress" aria-hidden="true"></div>
@@ -697,6 +760,17 @@ body #loader .loader-sub{font-family:"Permanent Marker",cursive;letter-spacing:.
     <div class="loader-sub">anime &amp; anison cafe &amp; bar</div>
   </div>
 </div>
+<script>
+/* フェイルセーフ：他のスクリプトやCDNの成否に関係なく、一定時間でローダーを外し
+   ヒーローの内容（ロゴ・見出し・ボタン）を必ず表示する */
+(function(){
+  setTimeout(function(){
+    var l = document.getElementById("loader");
+    if (l && l.parentNode) l.parentNode.removeChild(l);
+    document.documentElement.classList.add("hero-safe");
+  }, 2100);
+})();
+</script>
 
 <header>
   <div class="wrap">
@@ -1693,6 +1767,14 @@ refresh();
 (function(){
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* iOS・タッチ環境と狭い画面では、ピン留め／マスク拡大／慣性スクロール／
+     スクロール連動で内容を隠す演出を一切使わない（WebKitで詰まって黒い面のまま
+     になる不具合の対策）。内容は静的に最初から全部見える状態にする */
+  var touchLike = window.matchMedia("(pointer: coarse)").matches ||
+    "ontouchstart" in window ||
+    /iP(hone|ad|od)/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var staticMode = touchLike || window.innerWidth < 821;
   var loader = document.getElementById("loader");
   var progressBar = document.getElementById("scrollProgress");
   function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
@@ -1717,7 +1799,7 @@ refresh();
     updateProgress();
     return; /* all content stays fully visible, stacked, static */
   }
-  document.documentElement.classList.add("js-motion");
+  if (!staticMode) document.documentElement.classList.add("js-motion");
 
   /* warm sparkles */
   function addSparkles(host, n){
@@ -1762,7 +1844,7 @@ refresh();
 
   /* inertia smooth scroll (Lenis), native fallback */
   var lenis = null;
-  if (window.Lenis){
+  if (window.Lenis && !staticMode){
     try {
       lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 1 });
       var rafLenis = function(time){ lenis.raf(time); requestAnimationFrame(rafLenis); };
@@ -1800,7 +1882,7 @@ refresh();
     ".logo-card,.rating-card,.staff-note,.sns-line,.reel-note,.rating-context,.wall a," +
     ".roster .wall-label,.final-cta .en-label,.final-cta .store-logo,.final-cta .catch," +
     ".final-cta .sub,.final-cta .hero-cta,.spot-head";
-  document.querySelectorAll(sel).forEach(function(el){
+  if (!staticMode) document.querySelectorAll(sel).forEach(function(el){
     var parent = el.parentElement;
     var idx = parent ? Array.prototype.indexOf.call(parent.children, el) : 0;
     var y = 46, x = 0, delay = (idx % 4) * 0.07, scale = false, opacityOnly = false;
@@ -1817,20 +1899,20 @@ refresh();
 
   /* line-by-line fade groups */
   var lineGroups = [];
-  document.querySelectorAll(".lead, .store-words blockquote p").forEach(function(g){
+  if (!staticMode) document.querySelectorAll(".lead, .store-words blockquote p").forEach(function(g){
     var spans = Array.prototype.slice.call(g.querySelectorAll(".nb"));
     if (spans.length > 2) lineGroups.push({el:g, spans:spans, last:-1});
   });
 
   /* gallery photo parallax */
   var photoImgs = [];
-  document.querySelectorAll(".photos figure img").forEach(function(img, i){
+  if (!staticMode) document.querySelectorAll(".photos figure img").forEach(function(img, i){
     photoImgs.push({el:img, speed:(i % 2 ? -13 : 13), last:-999});
   });
 
   /* counters scrubbed with scroll */
   var counters = [];
-  document.querySelectorAll("[data-count]").forEach(function(el){
+  if (!staticMode) document.querySelectorAll("[data-count]").forEach(function(el){
     counters.push({el:el, target:parseFloat(el.getAttribute("data-count")),
       dec:parseInt(el.getAttribute("data-dec") || "0", 10), last:""});
   });
@@ -1885,8 +1967,8 @@ refresh();
     var counterReads = counters.map(function(c){ return c.el.getBoundingClientRect().top; });
     var heroH = hero ? hero.offsetHeight : vh;
     var heroTarget = clamp(window.scrollY / (heroH * 0.92), 0, 1);
-    var spotTarget = spotlight ? sectionProgress(spotlight, vh, hh) * (spotCards.length - 1) : 0;
-    var maskTarget = maskExpand ? sectionProgress(maskExpand, vh, hh) : 0;
+    var spotTarget = (!staticMode && spotlight) ? sectionProgress(spotlight, vh, hh) * (spotCards.length - 1) : 0;
+    var maskTarget = (!staticMode && maskExpand) ? sectionProgress(maskExpand, vh, hh) : 0;
     if (!primed){ cur.spot = spotTarget; cur.mask = maskTarget; cur.hero = heroTarget; primed = true; }
     cur.spot += (spotTarget - cur.spot) * 0.16;
     cur.mask += (maskTarget - cur.mask) * 0.16;
@@ -1937,22 +2019,23 @@ refresh();
       if (v !== c.last){ c.last = v; c.el.textContent = v; }
     });
 
-    /* hero parallax */
+    /* hero parallax（タッチ環境では動かさない。内容を薄くする演出はしない） */
     var hp = cur.hero;
-    if (heroBg) heroBg.style.transform =
-      "translateY(" + (hp * 74) + "px) scale(" + (1 + hp * 0.1) + ")";
-    if (heroWrap){
-      heroWrap.style.transform = "translateY(" + (hp * 96) + "px)";
-      heroWrap.style.opacity = 1 - hp * 0.6;
+    if (!staticMode){
+      if (heroBg) heroBg.style.transform =
+        "translateY(" + (hp * 74) + "px) scale(" + (1 + hp * 0.1) + ")";
+      if (heroWrap) heroWrap.style.transform = "translateY(" + (hp * 56) + "px)";
+      if (float1) float1.style.transform =
+        "translate3d(" + (mouseX * -12) + "px," + (-hp * 130 + mouseY * -8) + "px,0)";
+      if (float2) float2.style.transform =
+        "translate3d(" + (mouseX * 12) + "px," + (-hp * 76 + mouseY * 8) + "px,0)";
     }
-    if (float1) float1.style.transform =
-      "translate3d(" + (mouseX * -12) + "px," + (-hp * 130 + mouseY * -8) + "px,0)";
-    if (float2) float2.style.transform =
-      "translate3d(" + (mouseX * 12) + "px," + (-hp * 76 + mouseY * 8) + "px,0)";
     /* scroll案内はスクロール開始で消し、パララックスで下がるCTAボタンに重ねない */
     if (scrollHint) scrollHint.style.opacity = clamp(1 - hp * 6, 0, 1);
 
-    /* pinned spotlight carousel */
+    /* pinned spotlight carousel + mask expansion（デスクトップのみ。
+       タッチ環境では静的表示のまま、内容を隠すスタイルを一切書かない） */
+    if (!staticMode){
     var pos = cur.spot;
     var spread = Math.min(450, vw * 0.64);
     spotCards.forEach(function(card, i){
@@ -2008,6 +2091,7 @@ refresh();
       maskTitle.style.opacity = tp;
       maskTitle.style.transform = "translateY(" + (-(1 - tp) * 34) + "px)";
     }
+    } /* end !staticMode: pinned spotlight + mask expansion */
 
     if (cur.spot !== spotTarget || cur.mask !== maskTarget || cur.hero !== heroTarget){
       requestUpdate();
