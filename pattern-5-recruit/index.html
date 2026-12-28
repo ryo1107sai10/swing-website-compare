@@ -775,6 +775,51 @@ summary::after{box-shadow:0 0 18px rgba(255,179,71,.35)}
   .free-photo,.day-photo,.shop-grid img{box-shadow:9px 9px 0 var(--amber-d),0 0 38px rgba(255,179,71,.18)}
   .real-fig img,.logo-row img{box-shadow:7px 7px 0 var(--hot-bright),0 0 36px rgba(255,179,71,.18)}
 }
+
+/* ============================================================
+   スマホ幅の文字切れ・はみ出し修正（390pxで目視確認）
+   バーの40%／60%・文言・金額・色はそのまま。
+   ============================================================ */
+/* バーのラベルは2つの語の間隔をgapで持つ（縦積みでも余分な行を作らない） */
+.champ-bar .you{gap:8px}
+/* タイムラインの時刻の末尾が菱形マーカーに重ならないよう右に余白 */
+.timeline .time{padding-right:18px}
+@media(max-width:640px){
+  /* バック40%バー：ピンク部分の中で「あなたのバック／¥40,000」を2行に */
+  .champ-bar{height:68px}
+  .champ-bar .you{flex-direction:column;gap:1px;padding:5px 4px;line-height:1.3}
+  .champ-bar .you-lab{font-size:12.5px;letter-spacing:.04em}
+  .champ-bar .you-amt{font-size:17px;line-height:1.25}
+  .champ-bar .rest{font-size:17px;padding:0 4px}
+  /* 給与明細：見出しの「SWING / MONTHLY」が右端で切れないように */
+  .receipt{padding:30px 24px 32px}
+  .receipt h3{flex-wrap:wrap;font-size:17px}
+  .receipt h3 .r-brand{font-size:10px;letter-spacing:.08em}
+  /* 合計金額が最大（¥1,344,000）でも枠内に収まるように */
+  .r-total{flex-wrap:wrap}
+  .r-total .t-amt{font-size:clamp(38px,11vw,44px)}
+  /* リモートメニュー：長い商品名は折り返し、価格をカード内に収める */
+  .menu-list li{font-size:14px;gap:8px}
+  .menu-list .m-name{min-width:0;flex:1 1 auto}
+  .menu-list .m-name .nb{white-space:normal}
+  .menu-list .dots{flex:1 1 12px;min-width:12px}
+  .menu-list .m-price{flex:none;font-size:16px}
+  .menu-list li.top .m-price{font-size:18px}
+  /* 長いセクション見出しバッジは折り返せるように */
+  .sec-kicker{white-space:normal;line-height:1.7}
+  /* 募集要項の表が画面幅を超えないように列幅を固定 */
+  table.spec{table-layout:fixed}
+}
+@media(max-width:400px){
+  /* ヘッダーの「応募する」が画面外に出ないように詰める */
+  .topbar-in{gap:10px}
+  .brand{gap:10px}
+  .brand .wm{width:84px}
+  .brand .lockup{font-size:9.5px;letter-spacing:.1em}
+  .top-cta{padding:9px 16px!important}
+  /* 大見出し・声の引用は語の途中でも折り返して切れないように */
+  h2 .nb,.voice blockquote .nb{white-space:normal}
+}
 </style>
 </head>
 <body>
@@ -966,7 +1011,7 @@ summary::after{box-shadow:0 0 18px rgba(255,179,71,.35)}
       <h3><span class="nb">たとえば、</span><span class="nb">10万円の</span><span class="nb">シャンパンが</span><span class="nb">入ったら——</span></h3>
       <p><span class="nb">「バック率は</span><span class="nb">一律40%…</span><span class="nb">たとえば</span><span class="nb">10万円の</span><span class="nb">シャンパンが</span><span class="nb">入ったら</span><span class="nb">それだけで</span><span class="nb">4万円をGET☆」</span><span class="nb">というのが、</span><span class="nb">お店の説明です。</span><span class="nb">バック40%を</span><span class="nb">図にすると</span><span class="nb">こうなります。</span></p>
       <div class="champ-bar" role="img" aria-label="10万円のシャンパンのうち、あなたのバックは40パーセントの4万円">
-        <div class="you"><span class="nb">あなたのバック</span> <span class="nb">¥40,000</span></div>
+        <div class="you"><span class="nb you-lab">あなたのバック</span><span class="nb you-amt">¥40,000</span></div>
         <div class="rest"><span class="nb">¥60,000</span></div>
       </div>
       <div class="champ-lab"><span><span class="nb">シャンパン</span> <span class="nb">¥100,000</span></span><span><span class="nb">バック率</span> <span class="nb">一律40%</span></span></div>
