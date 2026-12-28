@@ -789,6 +789,31 @@ footer a{color:#ece1cf;border-bottom-color:rgba(201,151,79,.5)}
 .compare-back{position:relative;z-index:3;padding:14px 0 0;line-height:1.5}
 .compare-back a{font-size:12px;color:#9c8b72;text-decoration:none;letter-spacing:.04em}
 .compare-back a:hover{color:var(--amber-pale);text-decoration:underline}
+
+/* ===== スマホ幅の枠内崩れ修正（390pxで目視確認） =====
+   合計の小さい¥が次の数字に重なるため、間隔を確保する */
+.total .t-val small{margin-right:.22em}
+@media(max-width:640px){
+  /* シミュレーター内訳: 金額が次の行の左へ落ちないよう、ラベル側で折り返す */
+  .breakdown div{flex-wrap:nowrap;gap:10px}
+  .breakdown div>span:first-child{min-width:0}
+  .breakdown div>span:last-child{flex:none}
+  /* 本日のキャスト: 1列に積み上がらないよう2列にし、時刻は枠内で折り返せるように */
+  .today-names{display:grid;grid-template-columns:1fr 1fr}
+  .today-names span{padding:10px 12px;font-size:17px;min-width:0}
+  .today-names span small{font-size:10.5px;white-space:normal}
+  /* バック率ボックス: 枠いっぱいに広がって2行にならないよう1行に収める */
+  .back-box{font-size:17px;padding:12px 18px}
+  .back-box b{font-size:28px}
+  /* リモートメニュー・料金表: 点線リーダーに名前を潰され、語の途中で改行しないよう詰める */
+  .remote-list li{gap:10px}
+  .remote-list li::after{flex-basis:6px}
+  .r-name{font-size:14.5px}
+  .r-yen{font-size:19px}
+  .menu-board .row{gap:10px}
+  .menu-board .row::after{flex-basis:6px}
+  .menu-board .yen{font-size:25px}
+}
 </style>
 </head>
 <body>
