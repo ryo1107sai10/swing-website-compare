@@ -86,7 +86,7 @@ h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;
 .hero-rate .score{font-family:"Noto Serif JP",serif;font-size:34px;font-weight:900;vertical-align:-6px;margin-right:8px}
 .hero-rate .stars{color:var(--pink);letter-spacing:.16em}
 .logo-card{padding:26px 30px 34px;text-align:center}
-.logo-card img{width:100%;aspect-ratio:1/1;object-fit:cover;border:1px solid var(--line-soft)}
+.logo-card img{width:100%;height:auto;aspect-ratio:480/210;object-fit:contain;border:1px solid var(--line-soft)}
 .logo-card figcaption{font-size:12.5px;color:var(--ink2);line-height:1.75;margin-top:14px;text-align:left}
 .logo-card figcaption b{color:var(--pink-pale)}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px;padding:40px 0 52px}.logo-card{max-width:380px}}
@@ -951,7 +951,7 @@ h1{font-weight:900;font-size:clamp(27px,4.6vw,46px);line-height:1.65;letter-spac
 .seat-facts b{color:var(--cyan-pale)}
 .logo-card{padding:22px 22px 26px;align-self:start}
 /* 横長版（480×210）は公式カバー画像として原寸以下で表示する。ロゴは最初の実ロゴ（200×200） */
-.logo-card img{aspect-ratio:480/210;border-radius:16px;border:1px solid rgba(217,138,99,.4)}
+.logo-card img{width:100%;height:auto;aspect-ratio:480/210;object-fit:contain;border-radius:16px;border:1px solid rgba(217,138,99,.4)}
 .logo-card figcaption{color:var(--ink2)}
 .logo-card figcaption b{color:var(--pink-pale)}
 
@@ -1497,6 +1497,8 @@ h1 .hl{padding-bottom:.12em;background-image:var(--grad),var(--hand-line);
   border:1.5px dashed rgba(242,200,121,.24);border-radius:20px 26px 18px 28px/26px 19px 28px 20px}
 .corner{display:none}
 .logo-card img,.recruit-fig img{border-radius:14px 18px 13px 17px;border:1px solid rgba(201,123,90,.45)}
+/* ポケパラ公式カバー（480×210）は左右を切らず全体を表示する */
+.logo-card img{width:100%;height:auto;aspect-ratio:480/210;object-fit:contain}
 .seat-facts li{border:1px dashed rgba(224,166,63,.5);background:rgba(224,166,63,.07);
   border-radius:999px 900px 960px 920px/920px 960px 900px 980px}
 .seat-facts b{color:var(--candle)}
