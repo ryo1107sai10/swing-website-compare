@@ -182,7 +182,8 @@ h1{font-weight:900;font-size:clamp(44px,9vw,92px);line-height:1.2;margin:8px 0 1
 .real-strip{padding:70px 0 6px}
 .real-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:stretch}
 .real-fig{margin:0}
-.real-fig img{width:100%;height:auto;border-radius:22px 16px 24px 15px/16px 23px 15px 21px;border:1px solid var(--line);filter:sepia(.14) saturate(.96);
+/* 求人バナー（1260×900）は文字・枠・バッジが端まであるため、切り取らず全体を表示する */
+.real-fig img{width:100%;height:auto;aspect-ratio:1260/900;object-fit:contain;border-radius:22px 16px 24px 15px/16px 23px 15px 21px;border:1px solid var(--line);filter:sepia(.14) saturate(.96);
   box-shadow:0 26px 58px rgba(0,0,0,.5)}
 .real-fig figcaption{font-size:13px;color:var(--muted);margin-top:14px;line-height:1.8}
 .real-fig figcaption b{color:#faf3e6}
@@ -752,9 +753,6 @@ html.anim h1 .ch{display:inline-block;opacity:0;animation:ch-rise .85s cubic-bez
 .shop-grid>figure .px-wrap{aspect-ratio:1.12}
 .shop-grid .px-wrap>img{aspect-ratio:auto;border:none;box-shadow:none;border-radius:0}
 @media(max-width:780px){.shop-grid>figure .px-wrap{aspect-ratio:3/2}}
-.real-fig .px-wrap{border-radius:22px 16px 24px 15px/16px 23px 15px 21px;border:1px solid var(--line);
-  box-shadow:0 26px 58px rgba(0,0,0,.5)}
-.real-fig .px-wrap>img{border:none;box-shadow:none;border-radius:0}
 .bar i{transform-origin:0 50%}
 
 /* ---- pinned day timeline: 1日の流れ ----
@@ -1755,17 +1753,15 @@ html.anim h1 .ch{display:inline-block;opacity:0;animation:ch-rise .85s cubic-bez
     });
   }
 
-  /* parallax photos: wrap each img, drift it inside its frame */
+  /* parallax photos: wrap each img, drift it inside its frame.
+     The recruit banner (.real-fig img) is excluded: scaling it for
+     parallax cropped its frame, badges and cast at the edges. */
   var pxItems = [];
   var pxSpeeds = [0.055, 0.095, 0.05, 0.085, 0.065, 0.1];
-  document.querySelectorAll('.real-fig img, .free-photo, .shop-grid img')
+  document.querySelectorAll('.free-photo, .shop-grid img')
     .forEach(function(img, i){
       var wrap = document.createElement('div');
       wrap.className = (img.className ? img.className + ' ' : '') + 'px-wrap';
-      if (img.closest('.real-fig')){
-        wrap.style.aspectRatio =
-          (img.getAttribute('width') / img.getAttribute('height')).toFixed(3);
-      }
       img.parentNode.insertBefore(wrap, img);
       wrap.appendChild(img);
       img.className = 'px-img';
