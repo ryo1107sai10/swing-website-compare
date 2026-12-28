@@ -9,7 +9,7 @@
 <meta name="description" content="歌舞伎町のアニメ・アニソン カフェ＆バーSWING、初めての方へのしおり。初回70分¥3,630（税・サ込）の料金シミュレーター、実際の口コミ、トー横からダーマビル5階までの道順、クーポンの条件、リモートドリンクのメニューまで全部書きました。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Orbitron:wght@500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Yusei+Magic&family=Caveat:wght@600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#140e08; --bg2:#1b130c; --card:#241a10; --card2:#2e2013; --inset:#1e150d;
@@ -19,8 +19,8 @@
   --grad:linear-gradient(92deg,var(--candle),#e0a63f 45%,#c97b5a);
   --grad-hot:linear-gradient(92deg,#e8a37c,var(--copper) 52%,#e0a63f);
   --sans:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
-  --disp:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
-  --en:"Orbitron","Zen Kaku Gothic New",sans-serif;
+  --disp:"Yusei Magic","Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
+  --en:"Caveat","Permanent Marker",cursive;
   --marker:"Permanent Marker",cursive;
   --shadow:0 18px 44px rgba(8,5,2,.55);
   --head-h:92px;
@@ -690,6 +690,303 @@ body.flow-on .flow p{font-size:16px;line-height:2;position:relative}
   .hero-in{opacity:1!important;transform:none!important}
 }
 
+/* ===== 店のイメージで作り直し：夜の隠れ家バー × 手描きグラフィティ =====
+   木パネル壁・革ソファ・間接照明のアンバー。冷たい発光と幾何学枠は使わず、
+   枠は少し不規則な手描き風、光はキャンドルの柔らかい灯りにする。 */
+:root{
+  --wood:repeating-linear-gradient(90deg,rgba(0,0,0,.30) 0 2px,transparent 2px 146px),
+    repeating-linear-gradient(90deg,rgba(242,200,121,.028) 0 1px,transparent 1px 7px),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0 1px,transparent 1px 46px);
+  --leather:radial-gradient(rgba(255,236,201,.055) 1px,transparent 1.5px),
+    repeating-linear-gradient(93deg,rgba(242,200,121,.022) 0 1px,transparent 1px 9px);
+  --sketch:26px 32px 24px 34px/32px 24px 34px 26px;
+  --sketch-s:18px 22px 17px 24px/22px 17px 24px 18px;
+  --squiggle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Cpath d='M1 6 Q7 1 12 6 T23 6' fill='none' stroke='%23e0a63f' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+body{background:
+  radial-gradient(980px 540px at 82% -80px,rgba(224,166,63,.17),transparent 62%),
+  radial-gradient(900px 600px at 6% 340px,rgba(201,123,90,.13),transparent 62%),
+  radial-gradient(900px 700px at 94% 64%,rgba(146,84,44,.14),transparent 64%),
+  var(--wood),
+  linear-gradient(180deg,var(--bg2),var(--bg) 520px,#120c07 100%)}
+body::before{content:"";position:fixed;inset:0;z-index:44;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 42%,transparent 58%,rgba(9,5,2,.42) 100%)}
+main,footer{overflow-x:clip}
+::selection{background:var(--amber);color:#2a1a0c}
+h1,h2{font-weight:400;letter-spacing:.03em}
+h3{font-family:var(--sans);font-weight:900}
+.ticket-main h3,.remote .r-head h3,body.flow-on .flow h3{font-family:var(--disp);font-weight:400}
+.graffiti{transform:rotate(-3deg);
+  background:linear-gradient(96deg,#fff8ea 6%,#f7e3c2 38%,var(--candle) 68%,var(--amber));
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(3px 4px 0 rgba(92,48,18,.9))}
+h1 em,.ch-head h2 em,.interior h2 em{position:relative;filter:none;
+  background:linear-gradient(92deg,var(--candle),var(--amber) 70%,var(--copper));
+  -webkit-background-clip:text;background-clip:text}
+h1 em::after,.ch-head h2 em::after,.interior h2 em::after{content:"";position:absolute;
+  left:0;right:0;bottom:-.10em;height:.20em;background:var(--squiggle) repeat-x left bottom/24px 10px}
+.en-label{font-size:23px;font-weight:700;letter-spacing:.05em;text-transform:none;
+  color:var(--candle);text-shadow:none;transform:rotate(-2deg)}
+.btn{border-radius:999px 940px 980px 920px/920px 980px 940px 999px}
+.btn-pri{box-shadow:0 4px 0 #7a4820,0 16px 34px rgba(8,5,2,.5)}
+.btn-pri:hover{box-shadow:0 6px 0 #7a4820,0 20px 40px rgba(8,5,2,.55)}
+.btn-sec{border:2px solid rgba(245,237,224,.85);box-shadow:0 4px 0 rgba(92,48,18,.85)}
+.btn-sec:hover{border-color:var(--candle);color:var(--candle)}
+header{background:var(--wood),linear-gradient(180deg,rgba(32,22,13,.96),rgba(20,14,8,.94));
+  border-bottom:1.5px dashed rgba(224,166,63,.4);box-shadow:0 14px 34px rgba(8,5,2,.55)}
+header.scrolled{background:var(--wood),linear-gradient(180deg,rgba(27,19,12,.98),rgba(18,12,7,.97));
+  box-shadow:0 16px 40px rgba(8,5,2,.65)}
+.brand span:last-child{color:var(--candle)}
+.head-tag{transform:rotate(-2deg);border:1.5px dashed rgba(232,163,124,.75);
+  background:rgba(201,123,90,.14);color:#f0bd96;box-shadow:2px 3px 0 rgba(92,48,18,.7)}
+.head-nav a:hover{color:var(--candle);background:rgba(224,166,63,.12)}
+.head-cta{box-shadow:0 3px 0 #7a4820!important}
+.head-cta:hover{box-shadow:0 5px 0 #7a4820!important}
+
+/* hero：手描きSWINGロゴと店内実写真が主役、間接照明とヴィネット */
+.hero::before{background:
+  radial-gradient(720px 440px at 16% 4%,rgba(242,200,121,.24),transparent 62%),
+  radial-gradient(820px 520px at 86% 18%,rgba(224,166,63,.20),transparent 64%),
+  radial-gradient(680px 480px at 50% 112%,rgba(146,84,44,.30),transparent 66%),
+  linear-gradient(180deg,rgba(20,14,8,.52),rgba(20,14,8,.18) 38%,rgba(20,14,8,.66) 82%,var(--bg) 100%)}
+.hero::after{opacity:1;mix-blend-mode:normal;background:
+  radial-gradient(115% 88% at 50% 40%,transparent 52%,rgba(9,5,2,.55) 100%)}
+.hero-logo{display:block;width:min(620px,100%);margin:2px auto 0;
+  filter:drop-shadow(0 20px 30px rgba(5,3,1,.5))}
+.hero-logo svg{display:block;width:100%;height:auto;overflow:hidden}
+.hero h1{text-shadow:0 3px 20px rgba(8,5,2,.88);margin-top:16px}
+.hero .verbatim{text-shadow:0 2px 14px rgba(8,5,2,.92)}
+.hero-note{display:inline-block;background:rgba(20,14,8,.62);border:1.5px dashed rgba(242,200,121,.55);
+  border-radius:999px;padding:9px 22px;transform:rotate(-.6deg)}
+.hero-note b{color:var(--candle)}
+.hero-card{background:#f5ede0;padding:9px 9px 40px;border:none;border-radius:6px 8px 7px 9px;
+  box-shadow:0 28px 54px rgba(5,3,1,.62)}
+.hero-card img{border-radius:3px}
+.hero-card figcaption{left:0;right:0;bottom:7px;background:none;border:none;color:#5a3d20;
+  font-size:17px;letter-spacing:.03em;text-align:center;text-transform:none;text-shadow:none}
+.hero-card.right{border:none;box-shadow:0 28px 54px rgba(5,3,1,.62)}
+.scroll-cue{font-size:20px;letter-spacing:.08em;text-transform:none;color:var(--candle);text-shadow:none}
+.scroll-cue::after{background:linear-gradient(180deg,var(--candle),transparent);
+  box-shadow:0 0 10px rgba(242,200,121,.55)}
+.marquee{background:var(--wood),linear-gradient(90deg,rgba(36,26,16,.92),rgba(27,19,12,.92));
+  border-top:1.5px dashed rgba(224,166,63,.35);border-bottom:1.5px dashed rgba(224,166,63,.35)}
+.marquee-set{font-size:25px;letter-spacing:.04em;text-transform:none;color:var(--candle);text-shadow:none}
+.marquee-set .hot{color:#f0bd96;text-shadow:none}
+.marquee-set .dot{color:var(--amber);font-size:12px}
+
+/* カード類：革と木の質感、手描き風の不規則な角 */
+.frame,.review,.blog,.voice-card,.cmp,details,table.info,.interior-facts div,body.flow-on .flow article{
+  background-color:var(--card);
+  background-image:var(--leather),linear-gradient(158deg,rgba(122,72,32,.40),rgba(27,19,12,.97) 58%);
+  background-size:7px 7px,auto,auto;
+  border:1.5px solid rgba(224,166,63,.34);border-radius:var(--sketch);
+  box-shadow:0 20px 44px rgba(8,5,2,.55)}
+.frame::before{background:radial-gradient(460px 320px at var(--gx,50%) var(--gy,50%),
+  rgba(242,200,121,.15),rgba(201,123,90,.06) 48%,transparent 72%)}
+.review,.blog,.voice-card{border-radius:var(--sketch-s)}
+.review:hover,.blog:hover,.voice-card:hover{border-color:rgba(242,200,121,.6);
+  box-shadow:0 26px 52px rgba(8,5,2,.62)}
+.review::before{font-family:var(--disp);color:rgba(242,200,121,.30)}
+.review.lead{border-color:rgba(201,123,90,.65);box-shadow:0 22px 48px rgba(8,5,2,.58)}
+.review.lead::before{color:rgba(232,163,124,.42)}
+.review::after,.blog::after,.voice-card::after{content:"";position:absolute;top:-11px;left:30px;
+  width:76px;height:22px;transform:rotate(-4deg);pointer-events:none;
+  background:rgba(242,200,121,.30);border-left:1.5px dashed rgba(245,237,224,.45);
+  border-right:1.5px dashed rgba(245,237,224,.45)}
+.blog,.voice-card{position:relative}
+.blog:nth-child(2)::after,.voice-card:nth-child(2)::after{transform:rotate(3deg);left:auto;right:30px;
+  background:rgba(201,123,90,.34)}
+.info-band figure{background:#f5ede0;padding:10px 10px 4px;border-radius:6px 8px 7px 9px;
+  transform:rotate(-1.3deg);box-shadow:0 24px 48px rgba(5,3,1,.6)}
+.info-band figure img{border:none;border-radius:3px;box-shadow:none}
+.info-band figcaption{color:#5a3d20;padding-bottom:6px}
+.cover-price{background:var(--leather),linear-gradient(160deg,rgba(46,32,19,.95),rgba(22,15,9,.95));
+  background-size:7px 7px,auto;border:1.5px dashed rgba(224,166,63,.55);border-radius:var(--sketch-s);
+  box-shadow:inset 0 0 44px rgba(242,200,121,.07)}
+.cover-price .who{transform:rotate(-2deg);box-shadow:2px 3px 0 rgba(92,48,18,.8)}
+.cover-price .num{color:var(--candle);text-shadow:3px 4px 0 rgba(92,48,18,.85)}
+.cover-chips>span,.access-chips>span,.sns>span,.sns>a{background:rgba(36,26,16,.92);
+  border:1.5px dashed rgba(224,166,63,.38)}
+.score-row .num{color:var(--candle);text-shadow:2px 3px 0 rgba(92,48,18,.85)}
+.score-row .stars{color:var(--amber);text-shadow:none}
+.toc a{background:rgba(36,26,16,.92);border:1.5px dashed rgba(224,166,63,.4)}
+.toc a b{font-size:17px;letter-spacing:.02em;color:var(--candle);border:1.5px dashed rgba(224,166,63,.55)}
+.toc a:hover{border-color:var(--candle);box-shadow:0 10px 24px rgba(8,5,2,.5)}
+
+/* 章見出し：手書きの番号札と波線 */
+.ch-head::before{font-size:clamp(84px,10vw,126px);color:rgba(242,200,121,.075);
+  -webkit-text-stroke:0;transform:rotate(-4deg);letter-spacing:.02em}
+.ch-no b{font-size:25px;color:var(--candle);text-shadow:none;letter-spacing:.02em;
+  width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;flex:none;
+  border:1.5px dashed rgba(242,200,121,.65);border-radius:52% 46% 55% 45%/46% 54% 45% 55%;
+  background:rgba(36,26,16,.9);transform:rotate(-5deg)}
+.ch-no small{font-size:25px;letter-spacing:.04em;text-transform:none;color:var(--amber);text-shadow:none;
+  transform:rotate(-2deg)}
+.ch-no::after{height:3px;background:repeating-linear-gradient(90deg,rgba(224,166,63,.6) 0 10px,transparent 10px 18px)}
+.ch-head h2{text-shadow:0 3px 18px rgba(8,5,2,.6)}
+
+/* シミュレーターと、紙のレシート */
+.field-label{font-family:var(--disp);font-weight:400;font-size:19px}
+.field-label i{font-size:19px;transform:rotate(-6deg);border-radius:52% 46% 55% 45%/46% 54% 45% 55%;
+  box-shadow:2px 3px 0 rgba(92,48,18,.8)}
+.seg button,.chips button,.stepper button{background:var(--leather),var(--inset);background-size:7px 7px,auto;
+  border-radius:var(--sketch-s)}
+.seg button .p{color:var(--candle);text-shadow:2px 3px 0 rgba(92,48,18,.8)}
+.seg button[aria-pressed="true"]{background:linear-gradient(160deg,rgba(224,166,63,.20),rgba(201,123,90,.14));
+  border:1.5px dashed var(--candle);box-shadow:0 14px 30px rgba(8,5,2,.5)}
+.chips button{border-radius:999px}
+.chips button[aria-pressed="true"]{box-shadow:0 3px 0 #7a4820}
+.stepper button{border:1.5px dashed rgba(224,166,63,.75)}
+.stepper button:hover:not(:disabled){box-shadow:0 8px 20px rgba(8,5,2,.5)}
+.free-row>span{border:1.5px dashed rgba(201,123,90,.6);transform:rotate(-.8deg)}
+.free-row>span:nth-child(2){transform:rotate(.7deg)}
+.receipt{background:linear-gradient(175deg,#f7edd8,#f1e2c6 62%,#ecd9b8);color:#3a2410;
+  border:1.5px dashed rgba(146,84,44,.65);border-radius:var(--sketch-s);transform:rotate(.6deg);
+  box-shadow:0 26px 52px rgba(8,5,2,.6)}
+.receipt .graffiti{background:linear-gradient(96deg,#8a4b16,#c97b5a 60%,#e0a63f);
+  -webkit-background-clip:text;background-clip:text;filter:drop-shadow(2px 3px 0 rgba(58,36,16,.28))}
+.receipt .r-sub{color:#92542c}
+.r-sep{border-top:2px dashed rgba(146,84,44,.55)}
+.r-line.zero .amt{color:#b05c33}
+.r-total .sum{color:#3a2410;text-shadow:2px 3px 0 rgba(224,166,63,.55)}
+.r-per,.r-note{color:#7a5c38}
+.cmp.first{border:1.5px dashed rgba(201,123,90,.7);box-shadow:0 20px 44px rgba(8,5,2,.55)}
+.cmp.first .price{color:var(--candle);text-shadow:2px 3px 0 rgba(92,48,18,.85)}
+.review .meta>span{background:rgba(30,21,13,.92);border:1.5px dashed rgba(224,166,63,.35)}
+.review .meta .visit{box-shadow:2px 3px 0 rgba(92,48,18,.75);transform:rotate(-1.5deg)}
+
+/* クーポンチケット・道順 */
+.ticket{border:2px dashed rgba(201,123,90,.7);box-shadow:0 24px 50px rgba(8,5,2,.58)}
+.ticket-main .k{font-size:20px;letter-spacing:.04em;text-transform:none;color:var(--candle);
+  border:1.5px dashed rgba(224,166,63,.6);text-shadow:none;transform:rotate(-2deg)}
+.ticket-main h3 .big{color:var(--candle);text-shadow:3px 4px 0 rgba(92,48,18,.85)}
+.cond li::before{box-shadow:2px 3px 0 rgba(92,48,18,.8)}
+.ticket-side{border-left:2px dashed rgba(201,123,90,.55);background:rgba(22,15,9,.5)}
+.ticket-side h3{color:#f0bd96}
+.ticket-side .beer{border:1.5px dashed rgba(224,166,63,.45);border-radius:var(--sketch-s);
+  background:rgba(36,26,16,.9)}
+@media(max-width:880px){.ticket-side{border-top:2px dashed rgba(201,123,90,.55)}}
+.lost{border:2px dashed rgba(201,123,90,.65);background:rgba(201,123,90,.10);
+  border-radius:var(--sketch-s);box-shadow:0 18px 40px rgba(8,5,2,.5);transform:rotate(-.5deg)}
+.lost b{color:var(--candle);text-shadow:none}
+.mask-pin::before{background:radial-gradient(820px 460px at 50% 46%,rgba(242,200,121,.13),transparent 64%),
+  radial-gradient(700px 420px at 84% 88%,rgba(201,123,90,.11),transparent 64%)}
+.mask-frame::after{border:2px dashed rgba(242,200,121,.8);
+  box-shadow:0 24px 54px rgba(5,3,1,.55),inset 0 0 60px rgba(242,200,121,.10)}
+.mask-tag{font-size:19px;letter-spacing:.04em;text-transform:none;border:1.5px dashed rgba(242,200,121,.65);
+  text-shadow:none;transform:rotate(-2deg)}
+.mask-cap{text-shadow:0 3px 20px rgba(8,5,2,.92)}
+.mask-cap small{font-size:21px;letter-spacing:.05em;text-transform:none;color:var(--candle);text-shadow:none}
+.route-steps li::before{font-size:22px;color:var(--candle);background:rgba(30,21,13,.95);
+  border:1.5px dashed rgba(224,166,63,.7);border-radius:52% 46% 55% 45%/46% 54% 45% 55%;
+  box-shadow:2px 4px 0 rgba(92,48,18,.75)}
+.route-steps li:last-child::before{box-shadow:2px 4px 0 rgba(92,48,18,.85)}
+.route-steps li::after{border-left:2.5px dashed rgba(224,166,63,.45)}
+.route-steps .addr{border:1.5px dashed rgba(224,166,63,.65);color:var(--candle);transform:rotate(-.8deg)}
+.route-photos figure{background:#f5ede0;padding:9px;border-radius:6px 8px 7px 9px;
+  box-shadow:0 24px 48px rgba(5,3,1,.58)}
+.route-photos figure:nth-child(1){transform:rotate(-1.1deg)}
+.route-photos figure:nth-child(2){transform:rotate(1deg)}
+.route-photos img{border-radius:3px;box-shadow:none}
+.route-photos figcaption{left:22px;bottom:22px;background:rgba(20,14,8,.88);
+  border:1.5px dashed rgba(242,200,121,.6);color:#fff}
+
+/* ピン留めの流れ：木の壁の前で、革のカードが入れ替わる */
+.flow-pin::before{border-radius:var(--sketch);background:
+  radial-gradient(860px 480px at 16% 28%,rgba(242,200,121,.13),transparent 62%),
+  radial-gradient(860px 520px at 86% 76%,rgba(201,123,90,.11),transparent 62%),var(--wood)}
+body.flow-on .flow-ghost{font-size:clamp(120px,18vw,220px);color:rgba(242,200,121,.07);
+  -webkit-text-stroke:0;letter-spacing:.02em}
+.flow-count{font-size:23px;letter-spacing:.03em;color:var(--amber);text-shadow:none}
+.flow-count b{color:var(--candle);font-size:30px}
+.flow-dots button{font-size:17px;border:1.5px dashed rgba(224,166,63,.55);
+  border-radius:52% 46% 55% 45%/46% 54% 45% 55%}
+.flow-dots button.on{box-shadow:2px 3px 0 rgba(92,48,18,.8)}
+.flow-track{background:rgba(217,164,65,.20)}
+.flow-fill{background:linear-gradient(90deg,var(--candle),var(--amber) 50%,var(--copper));
+  box-shadow:0 0 10px rgba(242,200,121,.55)}
+body.flow-on .flow article{border-color:rgba(242,200,121,.42);
+  box-shadow:0 36px 72px rgba(5,3,1,.65)}
+body.flow-on .flow article::before{font-size:150px;color:rgba(242,200,121,.13);-webkit-text-stroke:0;top:-46px}
+body.flow-on .flow article:last-child::before{color:rgba(232,163,124,.18)}
+body.flow-on .flow article::after{left:20px;right:20px;top:12px;height:0;background:none;
+  border-top:2px dashed rgba(242,200,121,.5);box-shadow:none}
+.flow .n{font-size:20px;letter-spacing:.04em;color:var(--candle);text-shadow:none}
+.flow article:last-child .n{color:#f0bd96;text-shadow:none}
+.flow article{background-color:var(--card);
+  background-image:var(--leather),linear-gradient(165deg,rgba(122,72,32,.38),rgba(27,19,12,.97) 58%);
+  background-size:7px 7px,auto,auto;border:1.5px solid rgba(224,166,63,.34);border-radius:var(--sketch-s)}
+.flow article:last-child{border:1.5px dashed rgba(201,123,90,.7);box-shadow:0 20px 44px rgba(8,5,2,.55)}
+
+/* 店内・キャスト・リモート・質問・アクセス */
+.interior{background:
+  radial-gradient(900px 420px at 12% -60px,rgba(242,200,121,.16),transparent 62%),
+  radial-gradient(900px 460px at 92% 110%,rgba(201,123,90,.13),transparent 62%),
+  var(--wood),linear-gradient(180deg,#241a10,#1b130c);
+  border-top:1.5px dashed rgba(224,166,63,.35);border-bottom:1.5px dashed rgba(224,166,63,.35)}
+.interior h2{text-shadow:0 3px 18px rgba(8,5,2,.6)}
+.interior-photos img{border:5px solid rgba(245,237,224,.88);border-radius:5px 7px 6px 8px;
+  box-shadow:0 20px 44px rgba(5,3,1,.58)}
+.voice-card>span{color:var(--candle)}
+.interior-facts b{color:var(--candle);text-shadow:2px 3px 0 rgba(92,48,18,.8)}
+.cast-plates>span{background-color:rgba(46,32,19,.95);
+  background-image:radial-gradient(circle,var(--candle) 4.5px,transparent 5px),var(--leather);
+  background-repeat:no-repeat,repeat;background-size:9px 9px,7px 7px;background-position:14px center,0 0;
+  border:1.5px dashed rgba(224,166,63,.5);box-shadow:2px 4px 0 rgba(60,36,16,.75)}
+.cast-plates>span:nth-child(3n){transform:rotate(-1.4deg)}
+.cast-plates>span:nth-child(4n){transform:rotate(1.2deg)}
+.cast-plates>span:hover{border-color:var(--candle);box-shadow:2px 6px 0 rgba(60,36,16,.8)}
+.cast-plates>span.staff{border-color:rgba(201,123,90,.75);color:#f0bd96}
+.blog .meta .who{color:var(--candle)}
+.remote h4{color:var(--candle);text-shadow:none;font-family:var(--disp);font-weight:400;font-size:19px}
+.remote h4::before{background:var(--candle);box-shadow:0 0 12px rgba(242,200,121,.65);
+  border-radius:52% 46% 55% 45%/46% 54% 45% 55%}
+.remote h4::after{height:3px;background:repeating-linear-gradient(90deg,rgba(224,166,63,.55) 0 10px,transparent 10px 18px)}
+.menu-list li{border-bottom:1.5px dashed rgba(217,164,65,.22)}
+.menu-list .pr{color:var(--candle);text-shadow:2px 3px 0 rgba(92,48,18,.8)}
+details{border-radius:var(--sketch-s)}
+details[open]{border:1.5px dashed rgba(242,200,121,.65);box-shadow:0 20px 44px rgba(8,5,2,.55)}
+summary::before{font-size:19px;transform:rotate(-6deg);
+  border-radius:52% 46% 55% 45%/46% 54% 45% 55%;box-shadow:2px 3px 0 rgba(92,48,18,.8)}
+summary::after{color:var(--candle);text-shadow:none}
+table.info th{color:var(--candle);background:rgba(224,166,63,.10)}
+table.info th,table.info td{border-bottom:1.5px dashed rgba(217,164,65,.20)}
+.price-list .row{border-bottom:1.5px dashed rgba(217,164,65,.22)}
+.price-list .row b{color:var(--candle);text-shadow:2px 3px 0 rgba(92,48,18,.8)}
+.recruit img{border:6px solid rgba(245,237,224,.9);border-radius:5px 7px 6px 8px;
+  transform:rotate(-1.2deg);box-shadow:0 24px 50px rgba(5,3,1,.6)}
+.recruit h3 .big{color:var(--candle);text-shadow:2px 3px 0 rgba(92,48,18,.85)}
+.pills>span{box-shadow:2px 3px 0 rgba(92,48,18,.8);transform:rotate(-1deg)}
+.pills>span:nth-child(2){transform:rotate(1.1deg)}
+.pills>span.line{border:1.5px dashed rgba(201,123,90,.7);color:#f0bd96;box-shadow:none}
+
+/* 締め・フッター・固定バー・灯りの演出 */
+.final-cta{border-top:1.5px dashed rgba(224,166,63,.35)}
+.final-cta::before{background:
+  radial-gradient(720px 420px at 16% 0%,rgba(242,200,121,.20),transparent 62%),
+  radial-gradient(760px 460px at 86% 16%,rgba(224,166,63,.18),transparent 64%),
+  radial-gradient(640px 420px at 50% 116%,rgba(146,84,44,.28),transparent 66%),
+  var(--wood),linear-gradient(180deg,#1b130c,#140e08)}
+.final-cta h2{text-shadow:0 3px 20px rgba(8,5,2,.85)}
+footer{background:var(--wood),#100b06;border-top:1.5px dashed rgba(224,166,63,.35)}
+.foot-nav a:hover{color:var(--candle);background:rgba(224,166,63,.12)}
+.sns b{color:#f0bd96}
+.sticky{background:var(--wood),linear-gradient(180deg,rgba(32,22,13,.96),rgba(20,14,8,.97));
+  border-top:1.5px dashed rgba(224,166,63,.45);box-shadow:0 -14px 34px rgba(8,5,2,.6)}
+.sticky .now b{color:var(--candle);text-shadow:2px 3px 0 rgba(92,48,18,.85)}
+.sticky .call{box-shadow:0 3px 0 #7a4820}
+.sticky .calc{color:var(--candle);border:1.5px dashed rgba(224,166,63,.75)}
+.progress-bar{height:4px;background:linear-gradient(90deg,var(--candle),var(--amber) 50%,var(--copper));
+  box-shadow:0 0 12px rgba(242,200,121,.6);animation:candleFlicker 2.6s ease-in-out infinite}
+@keyframes candleFlicker{0%,100%{opacity:.88}38%{opacity:1}62%{opacity:.94}78%{opacity:1}}
+.loader{background:radial-gradient(720px 460px at 50% 42%,rgba(242,200,121,.20),transparent 64%),
+  radial-gradient(760px 500px at 82% 88%,rgba(201,123,90,.14),transparent 64%),
+  var(--wood),#120c07}
+.loader-line{height:3px;background:linear-gradient(90deg,transparent,var(--candle),var(--copper),transparent);
+  box-shadow:0 0 16px rgba(242,200,121,.65)}
+.loader p{font-size:23px;letter-spacing:.05em;text-transform:none;color:var(--candle);text-shadow:none}
+@media(prefers-reduced-motion:reduce){.progress-bar{animation:none}}
+@media print{body::before{display:none}.receipt{transform:none}}
 </style>
 <noscript><style>.loader,.progress-bar,.sparkles,.scroll-cue{display:none}.hero-bg img:first-child{opacity:1}.mask-frame{--mx:0%;--my:0%;--mr:18px;--cap:1;height:56svh}</style></noscript>
 </head>
@@ -724,7 +1021,44 @@ body.flow-on .flow p{font-size:16px;line-height:2;position:relative}
   <figure class="hero-card right" id="heroCardR"><img data-img="inside4" width="1600" height="1066" alt=""><figcaption>sofa booth — 実写真</figcaption></figure>
   <div class="hero-in wrap">
     <span class="en-label">anime / anison cafe &amp; bar</span>
-    <span class="graffiti">SWING</span>
+    <span class="hero-logo" role="img" aria-label="SWING（手描きロゴ）"><svg viewBox="0 0 720 252" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff8ea"/><stop offset=".52" stop-color="#f2c879"/><stop offset="1" stop-color="#e0a63f"/>
+        </linearGradient>
+        <filter id="logoRough" x="-4%" y="-6%" width="108%" height="112%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.016 0.028" numOctaves="2" seed="7" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="5"/>
+        </filter>
+      </defs>
+      <g filter="url(#logoRough)">
+        <path d="M126 118 L34 84 L128 96 Z" fill="#c97b5a" opacity=".9"/>
+        <path d="M302 66 L360 6 L340 84 Z" fill="#c97b5a" opacity=".85"/>
+        <path d="M566 150 L668 196 L552 178 Z" fill="#c97b5a" opacity=".8"/>
+        <path d="M64 26 C54 84 60 148 48 202" fill="none" stroke="#f2c879" stroke-width="6" stroke-linecap="round"/>
+        <path d="M58 40 C28 72 88 94 64 124 C44 148 80 172 94 148 C106 128 78 110 60 128 C46 142 58 162 74 160" fill="none" stroke="#f5ede0" stroke-width="7" stroke-linecap="round"/>
+        <g font-family="'Permanent Marker',cursive" fill="#7a3f14" transform="translate(7 8)">
+          <text x="104" y="178" font-size="148" transform="rotate(-7 150 120)">S</text>
+          <text x="194" y="184" font-size="178" transform="rotate(2 272 120)">W</text>
+          <text x="354" y="178" font-size="148" transform="rotate(-3 376 120)">I</text>
+          <text x="408" y="180" font-size="152" transform="rotate(3 460 120)">N</text>
+          <text x="514" y="180" font-size="152" transform="rotate(-4 566 120)">G</text>
+        </g>
+        <g font-family="'Permanent Marker',cursive" fill="url(#logoGrad)" stroke="#2a1808" stroke-width="2.4" paint-order="stroke">
+          <text x="104" y="178" font-size="148" transform="rotate(-7 150 120)">S</text>
+          <text x="194" y="184" font-size="178" transform="rotate(2 272 120)">W</text>
+          <text x="354" y="178" font-size="148" transform="rotate(-3 376 120)">I</text>
+          <text x="408" y="180" font-size="152" transform="rotate(3 460 120)">N</text>
+          <text x="514" y="180" font-size="152" transform="rotate(-4 566 120)">G</text>
+        </g>
+        <path d="M634 88 C668 62 700 96 680 126 C664 150 626 144 624 116 C622 94 650 84 662 100" fill="none" stroke="#e0a63f" stroke-width="8" stroke-linecap="round"/>
+        <path d="M96 206 C260 234 500 230 650 184" fill="none" stroke="#c97b5a" stroke-width="10" stroke-linecap="round"/>
+        <path d="M124 222 C300 242 498 240 618 204" fill="none" stroke="#f2c879" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+        <path d="M0-15 L3.5-3.5 L15 0 L3.5 3.5 L0 15 L-3.5 3.5 L-15 0 L-3.5-3.5 Z" fill="#f2c879" transform="translate(92 44)"/>
+        <path d="M0-11 L2.6-2.6 L11 0 L2.6 2.6 L0 11 L-2.6 2.6 L-11 0 L-2.6-2.6 Z" fill="#f5ede0" transform="translate(664 46)"/>
+        <circle cx="388" cy="52" r="6" fill="#c97b5a"/>
+      </g>
+    </svg></span>
     <h1><span class="nb">はじめてのしおり。</span><br><span class="nb">ガチ勢じゃなくても、</span><em><span class="nb">気軽に飲みに</span></em><span class="nb"><em>行ける</em>店です。</span></h1>
     <p class="verbatim">「ガチ勢向けガールズバーはハードルが高いと感じている方も気軽に飲みに行けて、サブカル女子達と共通の話題で楽しむ」——これは店自身の言葉です。料金は<span class="nb">税・サービス料込</span>で先に全部出します。来る前に、このしおりで不安を置いていってください。</p>
     <div class="hero-btns">
@@ -1476,7 +1810,7 @@ body.flow-on .flow p{font-size:16px;line-height:2;position:relative}
     next.classList.add("active");
   }, 5400);
 
-  /* ---- neon sparkles ---- */
+  /* ---- candle-light dust (warm, slow) ---- */
   var canvas = document.getElementById("sparkles");
   var ctx = canvas.getContext("2d");
   var parts = [];
@@ -1489,7 +1823,7 @@ body.flow-on .flow p{font-size:16px;line-height:2;position:relative}
     for(var i=0;i<n;i++){
       parts.push({
         x: Math.random()*canvas.width, y: Math.random()*canvas.height,
-        r: 0.7 + Math.random()*1.9, s: 0.12 + Math.random()*0.4,
+        r: 1 + Math.random()*2.6, s: 0.06 + Math.random()*0.22,
         ph: Math.random()*Math.PI*2, tw: 0.6 + Math.random()*1.6,
         c: ["242,200,121","224,166,63","255,244,220","201,123,90"][i%4]
       });
@@ -1503,12 +1837,12 @@ body.flow-on .flow p{font-size:16px;line-height:2;position:relative}
       var q = parts[i];
       q.y -= q.s; q.x += Math.sin(t*0.0004 + q.ph)*0.16;
       if(q.y < -4){ q.y = canvas.height+4; q.x = Math.random()*canvas.width; }
-      var a = 0.25 + 0.75*Math.abs(Math.sin(t*0.001*q.tw + q.ph));
+      var a = 0.16 + 0.58*Math.abs(Math.sin(t*0.001*q.tw + q.ph));
       ctx.beginPath();
       ctx.arc(q.x, q.y, q.r, 0, Math.PI*2);
-      ctx.fillStyle = "rgba(" + q.c + "," + (a*0.85).toFixed(3) + ")";
-      ctx.shadowColor = "rgba(" + q.c + ",0.9)";
-      ctx.shadowBlur = 9*a;
+      ctx.fillStyle = "rgba(" + q.c + "," + (a*0.8).toFixed(3) + ")";
+      ctx.shadowColor = "rgba(" + q.c + ",0.85)";
+      ctx.shadowBlur = 15*a;
       ctx.fill();
     }
     ctx.shadowBlur = 0;
