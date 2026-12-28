@@ -347,7 +347,8 @@ html.lenis-on{scroll-behavior:auto}
 /* pattern cards */
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:38px 0 6px}
 .card{--accent:var(--amber);display:flex;flex-direction:column;scroll-margin-top:150px;overflow:hidden;border-radius:30px;background:linear-gradient(168deg,var(--panel2),var(--panel) 62%);border:1px solid var(--line);box-shadow:0 24px 50px rgba(0,0,0,.48);transition:opacity .25s}
-.card.wide{grid-column:1/-1}.card.dim{opacity:.2}
+.card.wide{grid-column:1/-1}.card.dim{opacity:0;pointer-events:none}.card[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
 .card.p2{--accent:#d9a441}.card.p3{--accent:var(--copper)}.card.p4{--accent:#f2c879}.card.p5{--accent:var(--ember)}
 .visual{position:relative;min-height:258px;overflow:hidden;background:#20160d}
 .card.wide .visual{min-height:348px}
@@ -904,10 +905,29 @@ if(s)img.setAttribute('src',s);});
 <script>
 (function(){
 var b=document.querySelectorAll('.filters button'),c=document.querySelectorAll('#cards .card');
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var seq=0;
+function applyFilter(f){
+var my=++seq;
+c.forEach(function(card){
+var m=f==='all'||(card.getAttribute('data-purpose')||'').split(' ').indexOf(f)!==-1;
+if(m){
+card.hidden=false;card.inert=false;
+if(reduced)card.classList.remove('dim');
+else if(card.classList.contains('dim'))requestAnimationFrame(function(){requestAnimationFrame(function(){if(my===seq)card.classList.remove('dim')})});
+}else{
+card.classList.add('dim');card.inert=true;
+if(reduced||card.hidden)card.hidden=true;
+else setTimeout(function(){if(my===seq)card.hidden=true},260);
+}});}
 b.forEach(function(btn){btn.addEventListener('click',function(){
 b.forEach(function(x){x.setAttribute('aria-pressed','false')});btn.setAttribute('aria-pressed','true');
-var f=btn.getAttribute('data-filter');
-c.forEach(function(card){var m=f==='all'||(card.getAttribute('data-purpose')||'').split(' ').indexOf(f)!==-1;card.classList.toggle('dim',!m)});});});
+applyFilter(btn.getAttribute('data-filter'));});});
+/* 絞り込みで消えているカードへのジャンプは「すべて」に戻してから移動する */
+document.querySelectorAll('.jump a').forEach(function(a){a.addEventListener('click',function(){
+var t=document.querySelector(a.getAttribute('href'));
+if(t&&t.hidden){var all=document.querySelector('.filters button[data-filter="all"]');if(all)all.click();}
+});});
 document.querySelectorAll('.faq-item button').forEach(function(btn){
 btn.addEventListener('click',function(){
 var open=btn.getAttribute('aria-expanded')==='true';
