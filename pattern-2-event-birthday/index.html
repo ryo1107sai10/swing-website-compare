@@ -426,6 +426,17 @@ footer{background:#0a0807;border-top:2px dashed rgba(217,154,78,.4);padding:78px
 .info dd b{color:#fff}
 .foot-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .foot-fine{margin-top:52px;padding-top:22px;border-top:2px dashed rgba(255,255,255,.16);color:var(--grey);font-size:.81rem;line-height:1.9}
+.r-total>span:first-child{white-space:nowrap}
+/* ---- mobile: keep text inside its frame ---- */
+@media(max-width:700px){
+  .ev{grid-template-columns:100px minmax(0,1fr)}
+  .ev-date .md{font-size:1.22rem}
+  .ev::before,.ev::after{left:110px}
+  .price-row{gap:12px}
+  .price-row .yen{font-size:1.62rem}
+  .r-total .amt{font-size:2.15rem}
+  .bg-word{font-size:2.55rem}
+}
 </style>
 </head>
 <body>
@@ -618,7 +629,7 @@ footer{background:#0a0807;border-top:2px dashed rgba(217,154,78,.4);padding:78px
         </div></div>
         <div class="step"><div class="no pink-grad">02</div><div>
           <h3><span class="nb">電話かメールで伝える</span></h3>
-          <p><span class="nb">電話 </span><span class="nb"><a href="tel:0362339456"><b>03-6233-9456</b></a>、</span><span class="nb">メール </span><span class="nb"><a href="mailto:swing.japan.swing@gmail.com"><b>swing.<wbr>japan.<wbr>swing@<wbr>gmail.com</b></a>。</span><span class="nb">主役のキャスト名、</span><span class="nb">人数、来店時間を</span><span class="nb">伝えれば話が早いはずです。</span><span class="nb">できる演出の範囲は、</span><span class="nb">店に直接</span><span class="nb">確認してください。</span></p>
+          <p><span class="nb">電話</span> <span class="nb"><a href="tel:0362339456"><b>03-6233-9456</b></a>、</span><span class="nb">メール</span> <span class="nb"><a href="mailto:swing.japan.swing@gmail.com"><b>swing.<wbr>japan.<wbr>swing@<wbr>gmail.com</b></a>。</span><span class="nb">主役のキャスト名、</span><span class="nb">人数、来店時間を</span><span class="nb">伝えれば話が早いはずです。</span><span class="nb">できる演出の範囲は、</span><span class="nb">店に直接</span><span class="nb">確認してください。</span></p>
         </div></div>
         <div class="step"><div class="no pink-grad">03</div><div>
           <h3><span class="nb">当日は、歌って祝う</span></h3>
@@ -790,7 +801,7 @@ footer{background:#0a0807;border-top:2px dashed rgba(217,154,78,.4);padding:78px
           <span class="pill">罰金なし</span>
           <span class="pill">シフト自由</span>
         </div>
-        <p><span class="nb">誕生日イベントの主役は、</span><span class="nb">キャスト自身。</span><span class="nb">推される側の夜を、</span><span class="nb">一緒に作る仲間を</span><span class="nb">募集しています。</span><span class="nb">応募・相談は電話 </span><span class="nb"><a href="tel:0362339456"><b style="color:var(--gold-l)">03-6233-9456</b></a></span><span class="nb"> かメールで。</span></p>
+        <p><span class="nb">誕生日イベントの主役は、</span><span class="nb">キャスト自身。</span><span class="nb">推される側の夜を、</span><span class="nb">一緒に作る仲間を</span><span class="nb">募集しています。</span><span class="nb">応募・相談は電話</span> <span class="nb"><a href="tel:0362339456"><b style="color:var(--gold-l)">03-6233-9456</b></a></span><span class="nb"> かメールで。</span></p>
       </div>
     </div>
   </div>
@@ -810,7 +821,7 @@ footer{background:#0a0807;border-top:2px dashed rgba(217,154,78,.4);padding:78px
         <div class="sns-item"><div class="pf">INSTAGRAM</div><p><span class="nb"><b>@anison_swingv</b></span><span class="nb">（32Kフォロワー）。</span><span class="nb">キャスト5人が</span><span class="nb">AIアニメアバターと</span><span class="nb">並ぶリールや、</span><span class="nb">フィギュアの並ぶバーでの</span><span class="nb">乾杯リールなど、</span><span class="nb">店の素顔が</span><span class="nb">見られます。</span></p></div>
         <div class="sns-item"><div class="pf">X</div><p><span class="nb"><b>@anison_swingv</b>。</span><span class="nb">イベント告知の</span><span class="nb">受け皿として、</span><span class="nb">このカレンダーと</span><span class="nb">連動させる想定です。</span></p></div>
         <div class="sns-item"><div class="pf">TIKTOK</div><p><span class="nb">「TikTokを見た」と</span><span class="nb">伝えると、</span><span class="nb">初回70分¥3,000の割引。</span><span class="nb">口コミにも</span><span class="nb">「TikTokで有名な人がいる」と</span><span class="nb">あります。</span></p></div>
-        <div class="sns-item"><div class="pf">BASE</div><p><span class="nb">公式ショップ </span><span class="nb"><b>anisonswingv.<wbr>theshop.jp</b>。</span><span class="nb">リモートドリンクと</span><span class="nb">チェキは、</span><span class="nb">上のメニューから。</span></p></div>
+        <div class="sns-item"><div class="pf">BASE</div><p><span class="nb">公式ショップ</span> <span class="nb"><b>anisonswingv.<wbr>theshop.jp</b>。</span><span class="nb">リモートドリンクと</span><span class="nb">チェキは、</span><span class="nb">上のメニューから。</span></p></div>
       </div>
       <p class="lead" style="font-size:.93rem"><span class="nb">店内写真は</span><span class="nb">ポケパラ掲載の</span><span class="nb">実写真です。</span><span class="nb">黒を基調に間接照明、</span><span class="nb">グレーのソファと</span><span class="nb">木の壁——</span><span class="nb">写真の通りの店です。</span></p>
     </div>
@@ -843,7 +854,7 @@ footer{background:#0a0807;border-top:2px dashed rgba(217,154,78,.4);padding:78px
         <div class="row"><dt>料金</dt><dd><span class="nb">60分¥4,840／人（税サ込）、</span><span class="nb">延長30分¥3,025／人、</span><span class="nb">初回70分¥3,630／人（税サ込）、</span><span class="nb">キャストドリンク¥1,000〜</span></dd></div>
         <div class="row"><dt>求人</dt><dd><span class="nb">時給¥5,500〜、</span><span class="nb">バック率40%、</span><span class="nb">罰金なし・</span><span class="nb">シフト自由</span></dd></div>
         <div class="row"><dt>その他</dt><dd><span class="nb">カラオケ無料／</span><span class="nb">焼酎・ウイスキー・</span><span class="nb">ソフトドリンク／</span><span class="nb">カード可</span></dd></div>
-        <div class="row"><dt>SNS</dt><dd><span class="nb">Instagram・X </span><span class="nb">@anison_swingv／</span><span class="nb">BASE </span><span class="nb">anisonswingv.<wbr>theshop.jp</span></dd></div>
+        <div class="row"><dt>SNS</dt><dd><span class="nb">Instagram・X</span> <span class="nb">@anison_swingv／</span><span class="nb">BASE</span> <span class="nb">anisonswingv.<wbr>theshop.jp</span></dd></div>
       </dl>
     </div>
     <p class="foot-fine"><span class="nb">このページは</span><span class="nb">デザイン提案用の</span><span class="nb">パターンです。</span><span class="nb">ヘッダー・ヒーロー・</span><span class="nb">フッターの写真入りロゴと</span><span class="nb">求人バナーは店の実画像で、</span><span class="nb">大きな落書き風</span><span class="nb">「SWING」レタリングは</span><span class="nb">公式ロゴをもとにした</span><span class="nb">再現であり、</span><span class="nb">元のフォントファイルでは</span><span class="nb">ありません。</span><span class="nb">料金・住所・営業時間・</span><span class="nb">口コミ・ブログ・SNS・</span><span class="nb">BASEリモートメニューは</span><span class="nb">2026年12月27日時点で</span><span class="nb">確認できた実情報、</span><span class="nb">イベント日程は</span><span class="nb">2026年12月26日の</span><span class="nb">「こすいべ」を除き</span><span class="nb">すべてデザインサンプルです。</span><span class="nb">実際の誕生日・</span><span class="nb">イベント日程と</span><span class="nb">演出の可否は、</span><span class="nb">店舗へ直接ご確認ください。</span></p>
