@@ -429,6 +429,10 @@ footer{background:#0a0807;border-top:2px dashed rgba(217,154,78,.4);padding:78px
 .r-total>span:first-child{white-space:nowrap}
 /* ---- mobile: keep text inside its frame ---- */
 @media(max-width:700px){
+  .count-nums{flex-wrap:nowrap;gap:8px}
+  .count-cell{flex:1 1 0;min-width:0;padding:14px 4px 11px}
+  .count-cell .n{font-size:2.15rem}
+  .count-cell .u{font-size:.62rem;letter-spacing:.18em}
   .ev{grid-template-columns:100px minmax(0,1fr)}
   .ev-date .md{font-size:1.22rem}
   .ev::before,.ev::after{left:110px}
