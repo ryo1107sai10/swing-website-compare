@@ -77,17 +77,20 @@ body{line-break:strict;word-break:auto-phrase;text-wrap:pretty}
 .transport-badge,.pill,.topnav a,.sticky-cta a,.num-card .v,.free-list li,.cast-names li,
 .timeline .time,.receipt h3 .r-brand,.r-total .t-amt,.spec-title,.access h3,
 .pay-figure,.back-val,.hero-label{white-space:nowrap}
-section[id],div[id]{scroll-margin-top:92px}
+section[id],div[id]{scroll-margin-top:128px}
 .corner{display:none}
 .spark{position:absolute;pointer-events:none;z-index:1}
 
-/* ---- compare link ---- */
-.compare-bar{background:#100a06;padding:8px 20px;border-bottom:1px solid var(--line-soft)}
-.compare-bar a{color:#e8c98a;font-size:12.5px;font-weight:700;text-decoration:none}
+/* ---- compare link: pinned above the header so it is never
+   half-covered by it while scrolling; always fully visible ---- */
+.compare-bar{position:sticky;top:0;z-index:61;height:40px;display:flex;align-items:center;
+  background:#100a06;padding:0 20px;border-bottom:1px solid var(--line-soft)}
+.compare-bar a{color:#e8c98a;font-size:12.5px;font-weight:700;text-decoration:none;
+  display:inline-flex;align-items:center;min-height:40px;padding:0 4px;white-space:nowrap}
 .compare-bar a:hover{color:#faf3e6}
 
-/* ---- fixed header ---- */
-.topbar{position:sticky;top:0;z-index:60;background:rgba(20,14,8,.84);
+/* ---- fixed header (sticks below the 40px compare bar) ---- */
+.topbar{position:sticky;top:40px;z-index:60;background:rgba(20,14,8,.84);
   backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   border-bottom:1px solid var(--line)}
 .topbar-in{display:flex;align-items:center;gap:18px;min-height:72px}
@@ -1095,7 +1098,7 @@ html.anim h1 .ch{display:inline-block;opacity:0;animation:ch-rise .85s cubic-bez
   <div class="wrap">
     <div class="sec-head">
       <p class="sec-kicker"><span class="nb">SIMULATOR</span> <span class="jp nb">／ 給与シミュレーター</span></p>
-      <h2><span class="nb">週3日×4時間で、</span><br><span class="nb">月</span><span class="pink"><span class="nb">¥288,000</span></span><span class="nb">の計算。</span></h2>
+      <h2><span class="nb" id="sim-head-cond">週3日×4時間で、</span><br><span class="nb">月</span><span class="pink"><span class="nb" id="sim-head-amt">¥288,000</span></span><span class="nb">の計算。</span></h2>
       <p class="lead"><span class="nb">時給¥5,500と</span><span class="nb">バック40%で</span><span class="nb">計算します。</span><span class="nb">プリセットを</span><span class="nb">選ぶか、</span><span class="nb">スライダーを</span><span class="nb">動かしてください。</span><span class="nb">明細の形で</span><span class="nb">内訳が出ます。</span></p>
       <div class="rule" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#heart"/></svg></div>
     </div>
@@ -1616,6 +1619,10 @@ html.anim h1 .ch{display:inline-block;opacity:0;animation:ch-rise .85s cubic-bez
     document.getElementById('amt-wage').textContent = yen(r.wage);
     document.getElementById('amt-back').textContent = yen(r.back);
     document.getElementById('amt-total').textContent = yen(r.total);
+    /* heading follows the selected preset / sliders, matching the result */
+    document.getElementById('sim-head-cond').textContent =
+      '週' + days + '日×' + fmtHours(hours) + 'で、';
+    document.getElementById('sim-head-amt').textContent = yen(r.total);
   }
   var presets = Array.prototype.slice.call(document.querySelectorAll('.preset'));
   presets.forEach(function(btn){
@@ -1652,6 +1659,7 @@ html.anim h1 .ch{display:inline-block;opacity:0;animation:ch-rise .85s cubic-bez
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var progressBar = document.querySelector('.scroll-progress');
   var topbar = document.querySelector('.topbar');
+  var compareBar = document.querySelector('.compare-bar');
   function clamp(v){ return v < 0 ? 0 : (v > 1 ? 1 : v); }
 
   /* loader: auto-wipes via CSS; click / key skips, node removed after */
@@ -1713,7 +1721,8 @@ html.anim h1 .ch{display:inline-block;opacity:0;animation:ch-rise .85s cubic-bez
       var target = document.querySelector(id);
       if (!target) return;
       e.preventDefault();
-      var offset = topbar ? -(topbar.offsetHeight + 12) : -84;
+      var offset = -((topbar ? topbar.offsetHeight : 72) +
+                     (compareBar ? compareBar.offsetHeight : 40) + 12);
       if (lenis){
         lenis.scrollTo(id === '#top' ? 0 : target,
           { offset: id === '#top' ? 0 : offset, duration: 1.25 });
