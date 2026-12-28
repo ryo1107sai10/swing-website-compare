@@ -820,6 +820,29 @@ summary::after{box-shadow:0 0 18px rgba(255,179,71,.35)}
   /* 大見出し・声の引用は語の途中でも折り返して切れないように */
   h2 .nb,.voice blockquote .nb{white-space:normal}
 }
+
+/* ============================================================
+   シフト見出しの横ずれ・リモートバッジの語中改行の修正
+   見出し1行目「「翌朝から予定があるなら」は33pxで約396pxあり、
+   スマホの本文幅（390px幅で約327px）に収まらないため、
+   ブラウザ任せの折り返しで左が隠れて読めなくなることがあった。
+   スマホでは自然な位置（「翌朝から／予定があるなら」）で改行し、
+   各行が必ず幅内に収まるようにする。文言はそのまま。
+   ============================================================ */
+.br-sp{display:none}
+@media(max-width:640px){
+  /* 横方向へページがずれて見出しの左が隠れないように */
+  html,body{overflow-x:clip}
+  /* バッジ「リモートドリンク／オンライン」：字間を詰めて1行に収める。
+     さらに狭い幅では語の境目（／の後）でのみ折り返す */
+  #remote .sec-kicker{font-size:12px;letter-spacing:.12em;
+    padding-left:calc(18px + .12em)}
+}
+@media(max-width:520px){
+  .br-sp{display:block}
+  #shift h2{word-break:normal;overflow-wrap:normal;text-wrap:wrap;max-width:100%}
+  #shift h2 .nb{white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -1159,7 +1182,7 @@ summary::after{box-shadow:0 0 18px rgba(255,179,71,.35)}
   <div class="wrap">
     <div class="sec-head">
       <p class="sec-kicker">シ フ ト 自 由</p>
-      <h2><span class="nb">「翌朝から</span><span class="nb">予定があるなら</span><br><span class="pink"><span class="nb">終電上がりOK</span></span><span class="nb">」</span></h2>
+      <h2><span class="nb">「翌朝から</span><br class="br-sp"><span class="nb">予定があるなら</span><br><span class="pink"><span class="nb">終電上がりOK</span></span><span class="nb">」</span></h2>
       <p class="lead"><span class="nb">「翌朝から</span><span class="nb">予定があるなら</span><span class="nb">終電上がりOKで</span><span class="nb">1日3時間、</span><span class="nb">週に1日からの</span><span class="nb">シフトもOK」。</span><span class="nb">営業は18:00〜LAST・</span><span class="nb">年中無休。</span><span class="nb">その中で、</span><span class="nb">下のような</span><span class="nb">組み方ができます</span><span class="nb">（例です。</span><span class="nb">シフトの決め方の</span><span class="nb">詳細は応募時に</span><span class="nb">確認してください）。</span></p>
       <div class="rule" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#heart"/></svg></div>
     </div>
@@ -1286,7 +1309,7 @@ summary::after{box-shadow:0 0 18px rgba(255,179,71,.35)}
 <section class="alt" id="remote">
   <div class="wrap">
     <div class="sec-head">
-      <p class="sec-kicker">リ モ ー ト ド リ ン ク ／ オ ン ラ イ ン</p>
+      <p class="sec-kicker"><span class="nb">リ モ ー ト ド リ ン ク ／</span> <span class="nb">オ ン ラ イ ン</span></p>
       <h2><span class="nb">店にいなくても、</span><br><span class="pink"><span class="nb">遠隔で届く</span></span><span class="nb">ドリンク。</span></h2>
       <div class="rule" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#heart"/></svg></div>
     </div>
