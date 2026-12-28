@@ -1644,6 +1644,21 @@ footer a{border-bottom:1px dashed rgba(224,166,63,.6)}
 @media(prefers-reduced-motion:reduce){
   .loader .real-logo{animation:none}
 }
+
+/* 比較ハブへの戻りリンク：固定ヘッダー（高さ約69px）より十分下に置き、
+   重なり順でもヘッダーの上に来るようにして、常に見えて押せる状態にする。
+   余白部分はクリックを透過させ、ヘッダーのブランド等を塞がない。 */
+.compare-back{position:relative;z-index:80;flex:none;padding-top:108px;pointer-events:none}
+.compare-back a{pointer-events:auto;display:inline-flex;align-items:center;min-height:40px;
+  padding:7px 16px;margin-left:-16px;border-radius:999px;
+  border:1px solid rgba(224,166,63,.38);background:rgba(20,14,8,.58);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  color:#e8d9bd;font-size:12.5px;line-height:1.5;text-decoration:none}
+.compare-back a:hover{color:var(--candle,#f2c879);border-color:rgba(224,166,63,.7);text-decoration:none}
+@media(max-width:720px){
+  .compare-back{padding-top:92px}
+  .compare-back a{min-height:44px;padding:9px 16px;margin-left:0}
+}
 </style>
 </head>
 <body>
