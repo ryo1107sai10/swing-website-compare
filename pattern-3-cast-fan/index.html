@@ -19,7 +19,7 @@
   --grad-amber:linear-gradient(92deg,#f2c879,#e0a63f 55%,#c97b5a);
   --grad-warm:linear-gradient(92deg,#f2c879,#e0a63f 45%,#c97b5a 78%,#9c5a2e);
   --line:rgba(242,200,121,.22); --line-dim:rgba(216,198,172,.14);
-  --header-h:104px;
+  --header-h:112px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:clip}
@@ -63,9 +63,13 @@ header{position:sticky;top:0;z-index:60;height:var(--header-h);
   background:rgba(18,12,7,.88);backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line)}
 header .wrap{height:100%;display:flex;flex-direction:column}
-.hub-back{height:27px;display:flex;align-items:center;font-size:.76rem;font-weight:700;
-  color:var(--faint);text-decoration:none;line-height:1.4}
-.hub-back:hover{color:var(--amber-l);text-decoration:underline;text-underline-offset:3px}
+/* 戻るリンク：ヘッダー最上段の専用行。縮小・重なりで隠れないよう高さと重なり順を固定 */
+.hub-back{flex:none;position:relative;z-index:3;align-self:flex-start;max-width:100%;
+  height:38px;min-height:38px;display:flex;align-items:center;white-space:nowrap;
+  padding:6px 14px 2px 2px;border-radius:0 0 12px 0;
+  font-size:.8rem;font-weight:700;color:var(--faint);text-decoration:none;line-height:1.4}
+.hub-back:hover,.hub-back:focus-visible{color:var(--amber-l);text-decoration:underline;
+  text-underline-offset:3px;background:rgba(224,166,63,.12)}
 .header-main{flex:1;display:flex;align-items:center;gap:18px;min-height:0}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none;padding:2px 2px 6px}
 .brand .store-logo{width:58px;height:58px;border-radius:11px;flex:none}
@@ -1289,7 +1293,7 @@ footer .f-links a:hover{color:var(--amber-l)}
   .week{grid-template-columns:repeat(4,1fr)}
 }
 @media (max-width:900px){
-  :root{--header-h:100px}
+  :root{--header-h:108px}
   .intro-grid,.words-grid,.pa-grid,.remote-grid,.recruit{grid-template-columns:1fr}
   .remote-cols{grid-template-columns:1fr}
   .week{grid-template-columns:1fr;gap:12px}
@@ -1314,7 +1318,7 @@ footer .f-links a:hover{color:var(--amber-l)}
   .sec-head .when{margin-left:0}
 }
 @media (max-width:430px){
-  :root{--header-h:96px}
+  :root{--header-h:104px}
   .board{grid-template-columns:1fr}
   .photos{grid-template-columns:1fr}
   .cast-grid{grid-template-columns:1fr}
